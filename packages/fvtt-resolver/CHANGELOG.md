@@ -1,3 +1,9 @@
+## [@mondarth/fvtt-resolver-v0.11.6](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.5...@mondarth/fvtt-resolver-v0.11.6) (2026-12-03)
+
+### Performance Improvements
+
+* **fvtt-resolver:** walk ranges' intervals in order, galloping ([65c59aa](https://github.com/ulenarofmondarth/pdt/commit/65c59aab5c1c3786bae9078b4647032ae2abc6b1))
+
 ## [@mondarth/fvtt-resolver-v0.11.5](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.4...@mondarth/fvtt-resolver-v0.11.5) (2026-11-14)
 
 ### Bug Fixes
