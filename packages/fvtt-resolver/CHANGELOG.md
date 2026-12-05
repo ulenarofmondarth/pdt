@@ -1,3 +1,9 @@
+## [@mondarth/fvtt-resolver-v0.11.7](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.6...@mondarth/fvtt-resolver-v0.11.7) (2026-12-05)
+
+### Bug Fixes
+
+* **fvtt-resolver:** word the world's system plainly, and number less ([1319970](https://github.com/ulenarofmondarth/pdt/commit/131997074209dafaac1e166b1f0e45ec27a0bfd4))
+
 ## [@mondarth/fvtt-resolver-v0.11.6](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.5...@mondarth/fvtt-resolver-v0.11.6) (2026-12-03)
 
 ### Performance Improvements
