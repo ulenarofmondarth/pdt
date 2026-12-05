@@ -131,7 +131,7 @@ export const englishMessages: ExplanationMessages = {
   requirement: on => `the requirements need ${on}`,
   pin: on => `${on} is pinned`,
   setupNeeds: what => `a setup needs ${what}`,
-  worldSystem: system => `${system} is the world’s system exactly when it is installed`,
+  worldSystem: system => `the world’s system is ${system}`,
   noVersions: term => `no version of ${term} is available`,
   noSystem: systems => (systems === undefined ? 'no system is available' : `no system in ${systems} is available`),
 
@@ -328,7 +328,7 @@ export function describeIncompatibility<C>(
 }
 
 /**
- * Explains a failure, as numbered sentences.
+ * Explains a failure, as sentences, numbering those that a later one refers back to.
  *
  * @param failure - The incompatibility the solver failed with
  * @param external - The words for the data of an incompatibility the solver was given
@@ -431,7 +431,10 @@ export function formatExplanation<C>(
   }
 
   visit(failure, true);
-  return lines;
+  // The conclusion is written as one, but is the last sentence: none refers back to it, so it has no number.
+  // `visit` has written one at least.
+  const { text } = lines.pop() as ExplanationLine;
+  return [...lines, { text }];
 }
 
 /** Explains a failure of {@link resolve}, as numbered sentences. */

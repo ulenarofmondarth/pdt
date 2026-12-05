@@ -303,7 +303,7 @@ describe('resolve with declarations', () => {
         'Because no version of my-module other than 1.0.0 is available and my-module 1.0.0 depends on Foundry VTT 14.363 or later, my-module needs Foundry VTT 14.363 or later.',
         'Because Foundry VTT 14.363 cannot be used: there is no felddy/foundryvtt image for it and no version of Foundry VTT later than 14.363 is available, Foundry VTT 14.363 or later cannot be used.',
         'Thus, my-module cannot be used.',
-        'So, because the requirements need my-module, the requirements cannot be met. (1)',
+        'So, because the requirements need my-module, the requirements cannot be met.',
       ].join('\n'),
     );
   });
