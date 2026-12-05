@@ -70,7 +70,7 @@ describe('explain', () => {
     expect(explanationText(explain(result.failure))).toBe(
       [
         'Because no version of midi-qol other than 14.0.15 is available and midi-qol 14.0.15 runs only in dnd5e 5.3.0 to 5.9.99, midi-qol needs a world with dnd5e 5.3.0 to 5.9.99.',
-        'So, because no system in dnd5e 5.3.0 to 5.9.99 is available and the requirements need midi-qol, the requirements cannot be met. (1)',
+        'So, because no system in dnd5e 5.3.0 to 5.9.99 is available and the requirements need midi-qol, the requirements cannot be met.',
       ].join('\n'),
     );
   });
@@ -84,7 +84,6 @@ describe('explain', () => {
     expect(explain(result.failure)).toEqual([
       {
         text: 'Because no version of Foundry VTT 13.351 is available and Foundry VTT 13.351 is pinned, the requirements cannot be met.',
-        number: 1,
       },
     ]);
   });
@@ -94,7 +93,7 @@ describe('explain', () => {
     if (result.ok || 'needs' in result) throw new Error('Expected a failure');
     const shouting: ExplanationMessages = { ...englishMessages, name: key => englishMessages.name(key).toUpperCase() };
     expect(explanationText(explain(result.failure, shouting))).toBe(
-      'Because no version of GHOST is available and the requirements need GHOST, the requirements cannot be met. (1)',
+      'Because no version of GHOST is available and the requirements need GHOST, the requirements cannot be met.',
     );
   });
 });
@@ -145,12 +144,19 @@ describe('formatExplanation, on pub’s examples', () => {
         if (result.ok) return;
         const lines = formatExplanation(result.failure, words => words);
         expect(lines.length).toBeGreaterThan(0);
-        expect(lines.at(-1)?.number ?? (lines.length === 1 ? 0 : undefined)).toBeDefined();
+        // The conclusion, last, has no number: nothing follows it to refer back.
+        expect(lines.at(-1)?.number).toBeUndefined();
         const seen = new Set<number>();
+        const referred = new Set<number>();
         for (const { text, number } of lines) {
-          for (const [, referred] of text.matchAll(/\((\d+)\)/g)) expect(seen.has(Number(referred))).toBe(true);
+          for (const [, to] of text.matchAll(/\((\d+)\)/g)) {
+            expect(seen.has(Number(to))).toBe(true);
+            referred.add(Number(to));
+          }
           if (number !== undefined) seen.add(number);
         }
+        // Each sentence numbered is referred back to.
+        expect([...seen].filter(number => !referred.has(number))).toEqual([]);
       }),
       { numRuns: 3000 },
     );
@@ -172,7 +178,7 @@ describe('formatExplanation, on pub’s examples', () => {
       const inner = derive('inner', given('e3'), given('e4'));
       const middle = derive('middle', inner, given('e2'));
       expect(text(derive('top', middle, given('e1')))).toBe(
-        ['Because e3 and e4, inner cannot be used.', 'So, because e2 and e1, top cannot be used. (1)'].join('\n'),
+        ['Because e3 and e4, inner cannot be used.', 'So, because e2 and e1, top cannot be used.'].join('\n'),
       );
     });
 
@@ -187,7 +193,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'So, because e5, left cannot be used. (2)',
           'Because e3 and e4, rest cannot be used.',
           'And because shared cannot be used (1), right cannot be used.',
-          'So, because left cannot be used (2), top cannot be used. (3)',
+          'So, because left cannot be used (2), top cannot be used.',
         ].join('\n'),
       );
     });
@@ -214,7 +220,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'Because e3 and e4, second cannot be used. (2)',
           'Thus, left cannot be used. (3)',
           'Because first cannot be used (1) and second cannot be used (2), right cannot be used.',
-          'So, because left cannot be used (3), top cannot be used. (4)',
+          'So, because left cannot be used (3), top cannot be used.',
         ].join('\n'),
       );
     });
@@ -229,7 +235,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'So, because e5, left cannot be used. (2)',
           'Because e3 and e4, rest cannot be used.',
           'And because shared cannot be used (1), right cannot be used.',
-          'So, because left cannot be used (2), top cannot be used. (3)',
+          'So, because left cannot be used (2), top cannot be used.',
         ].join('\n'),
       );
     });
@@ -241,7 +247,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'Because e2 and e3, a cannot be used.',
           'Because e4 and e5, b cannot be used.',
           'Thus, middle cannot be used.',
-          'So, because e1, top cannot be used. (1)',
+          'So, because e1, top cannot be used.',
         ].join('\n'),
       );
     });
@@ -255,7 +261,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'Because e3 and e4, inner cannot be used.',
           'And because e5, two cannot be used.',
           'Because e1 and e2, one cannot be used.',
-          'Thus, top cannot be used. (1)',
+          'Thus, top cannot be used.',
         ].join('\n'),
       );
     });
@@ -267,7 +273,7 @@ describe('formatExplanation, on pub’s examples', () => {
           'Because e1 and e2, shared cannot be used. (1)',
           'So, because e6, left cannot be used. (2)',
           'Because e5 and shared cannot be used (1), right cannot be used.',
-          'So, because left cannot be used (2), top cannot be used. (3)',
+          'So, because left cannot be used (2), top cannot be used.',
         ].join('\n'),
       );
     });
@@ -378,10 +384,7 @@ describe('describeReason', () => {
     [{ kind: 'pin', package: 'system:dnd5e', version: '5.3.3' }, 'dnd5e 5.3.3 is pinned'],
     [{ kind: 'setup', package: 'core' }, 'a setup needs Foundry VTT'],
     [{ kind: 'setup', package: WORLD_SYSTEM }, 'a setup needs a world with a system'],
-    [
-      { kind: 'world-system', system: 'system:dnd5e', version: '5.3.3' },
-      'dnd5e 5.3.3 is the world’s system exactly when it is installed',
-    ],
+    [{ kind: 'world-system', system: 'system:dnd5e', version: '5.3.3' }, 'the world’s system is dnd5e 5.3.3'],
     [
       constraint({
         kind: 'dependency',

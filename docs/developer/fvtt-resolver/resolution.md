@@ -131,7 +131,7 @@ Every question returns plain data:
   For example, midi-qol 14.0.15 with only dnd5e 6.0.6 available, under `systemCompatibility: require`:
 
   > Because no version of midi-qol other than 14.0.15 is available and midi-qol 14.0.15 runs only in dnd5e 5.3.0 to 5.9.99, midi-qol needs a world with dnd5e 5.3.0 to 5.9.99.
-  > So, because no system in dnd5e 5.3.0 to 5.9.99 is available and the requirements need midi-qol, the requirements cannot be met. (1)
+  > So, because no system in dnd5e 5.3.0 to 5.9.99 is available and the requirements need midi-qol, the requirements cannot be met.
 
   It follows pub's method for its error reports:
   - each step of the derivation is a sentence ("Because …, …", "And because …", "Thus, …");
