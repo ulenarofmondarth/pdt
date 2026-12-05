@@ -1,3 +1,9 @@
+## [@mondarth/pdt-v0.4.2](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/pdt-v0.4.1...@mondarth/pdt-v0.4.2) (2026-12-05)
+
+### Bug Fixes
+
+* **pdt:** word the world's system plainly in explanations ([b0fb911](https://github.com/ulenarofmondarth/pdt/commit/b0fb9116e463dede91560a30c23fd41c1563b275))
+
 ## [@mondarth/pdt-v0.4.1](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/pdt-v0.4.0...@mondarth/pdt-v0.4.1) (2026-11-01)
 
 ### Bug Fixes
