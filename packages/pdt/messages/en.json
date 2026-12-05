@@ -315,7 +315,7 @@
     "requirement": "the requirements need {on}",
     "pin": "{on} is pinned",
     "setupNeeds": "a setup needs {what}",
-    "worldSystem": "{system} is the world’s system exactly when it is installed",
+    "worldSystem": "the world’s system is {system}",
     "noVersions": "no version of {term} is available",
     "noSystemAny": "no system is available",
     "noSystem": "no system in {systems} is available",

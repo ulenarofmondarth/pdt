@@ -607,7 +607,7 @@ When no setup meets the requirements, {{pdt}} explains why, step by step, and ex
 
 ```text
 No setup of VTT arcane-ledger meets the requirements:
-Because Foundry VTT 14.362 cannot be used: there is no felddy/foundryvtt image for it and Foundry VTT 14.362 is pinned, the requirements cannot be met. (1)
+Because Foundry VTT 14.362 cannot be used: there is no felddy/foundryvtt image for it and Foundry VTT 14.362 is pinned, the requirements cannot be met.
 ```
 
 {{pdt}} warns about any source it could not read, naming its URL, and about packages it could check only from their listing because their manifests could not be loaded. The answer may then be incomplete.
