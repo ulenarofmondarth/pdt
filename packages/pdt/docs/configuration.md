@@ -16,10 +16,10 @@ The configuration is built up in this order, later sources overriding earlier on
 
 Your user configuration file is `config.json` in your user configuration directory:
 
-| System | User configuration file |
-| --- | --- |
+| System       | User configuration file                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------ |
 | Linux, macOS | `~/.config/pdt/config.json`, or `$XDG_CONFIG_HOME/pdt/config.json` when `XDG_CONFIG_HOME` is set |
-| Windows | `%APPDATA%\pdt\config.json` |
+| Windows      | `%APPDATA%\pdt\config.json`                                                                      |
 
 Settings are merged section by section: a file that sets only `Logging.level` keeps the default `Logging.filename`. A list is replaced as a whole.
 
@@ -35,6 +35,7 @@ and a project's `.pdt/config.json` makes it quiet again in that project:
 ```json
 { "Logging": { "level": "error" } }
 ```
+
 :::
 
 Rather than editing the files by hand, you can use `pdt config set` and `pdt config clear`, which check the result before writing it (see {ref}`pdt_tlc_config`).
@@ -49,13 +50,13 @@ The built-in defaults configure no VTT: `pdt init` adds one for the project's mo
 
 Some settings are secret: passwords, keys and the like. They are kept apart from the rest, in a `secrets.conf` beside each `config.json`, so that a project's configuration can be shared and committed without them:
 
-| Setting | What it is |
-| --- | --- |
-| `FOUNDRY.username`, `FOUNDRY.password` | Your Foundry VTT account, used to download Foundry VTT |
-| `FOUNDRY.license_key` | Your Foundry VTT licence key |
-| `VTT.<name>.server.admin_key` | The administrator password of a VTT's server |
-| `SOURCES.github_token` | A GitHub token, for GitHub's higher rate limit when finding packages' releases |
-| `SOURCES.gitlab_token` | A GitLab token, for packages released on GitLab |
+| Setting                                | What it is                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------ |
+| `FOUNDRY.username`, `FOUNDRY.password` | Your Foundry VTT account, used to download Foundry VTT                         |
+| `FOUNDRY.license_key`                  | Your Foundry VTT licence key                                                   |
+| `VTT.<name>.server.admin_key`          | The administrator password of a VTT's server                                   |
+| `SOURCES.github_token`                 | A GitHub token, for GitHub's higher rate limit when finding packages' releases |
+| `SOURCES.gitlab_token`                 | A GitLab token, for packages released on GitLab                                |
 
 Your Foundry VTT account is the same for every project, so `FOUNDRY` usually belongs in your user secrets file, `secrets.conf` in your user configuration directory (`~/.config/pdt/secrets.conf` on Linux).
 
@@ -71,22 +72,22 @@ A `secrets.conf` holds JSON, like a `config.json`, and is read straight after it
 
 Each VTT, `VTT.<vtt>`, has a `server`, the Foundry VTT it runs, and a `host`, where it runs. Besides its `type`, the `server` sets:
 
-| Setting | What it is |
-| --- | --- |
-| `version` | The Foundry VTT release to run. |
-| `hostname` | The name the VTT is reached at; `localhost` after `init`. |
-| `port` | The port to serve on: a number, or `auto` (the default) for the first free one from 30000. |
-| `ready.timeout` | How long `pdt vtt start` waits, in seconds, for the server to answer once its host has started it; 600 unless set. The first start downloads and installs Foundry VTT. |
-| `hot_reload` | Whether Foundry VTT reloads a module's styles, templates and translations as you change them; `true` unless set. Turn it off with `pdt config set VTT.<vtt>.server.hot_reload false`. |
-| `admin_key` | The server's administrator password; a secret (see {ref}`pdt_conf_secrets`). |
+| Setting         | What it is                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`       | The Foundry VTT release to run.                                                                                                                                                       |
+| `hostname`      | The name the VTT is reached at; `localhost` after `init`.                                                                                                                             |
+| `port`          | The port to serve on: a number, or `auto` (the default) for the first free one from 30000.                                                                                            |
+| `ready.timeout` | How long `pdt vtt start` waits, in seconds, for the server to answer once its host has started it; 600 unless set. The first start downloads and installs Foundry VTT.                |
+| `hot_reload`    | Whether Foundry VTT reloads a module's styles, templates and translations as you change them; `true` unless set. Turn it off with `pdt config set VTT.<vtt>.server.hot_reload false`. |
+| `admin_key`     | The server's administrator password; a secret (see {ref}`pdt_conf_secrets`).                                                                                                          |
 
 Besides its `type`, the `host` can set:
 
-| Setting | What it is |
-| --- | --- |
-| `image` | The Docker image to run, without a tag; `felddy/foundryvtt` unless set. The tag is the server's `version`. |
-| `repository` | The registry to pull the image from; Docker Hub unless set. |
-| `socketPath` | The Docker engine's socket; Docker's default unless set. |
+| Setting      | What it is                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `image`      | The Docker image to run, without a tag; `felddy/foundryvtt` unless set. The tag is the server's `version`. |
+| `repository` | The registry to pull the image from; Docker Hub unless set.                                                |
+| `socketPath` | The Docker engine's socket; Docker's default unless set.                                                   |
 
 (pdt_conf_vtt_packages)=
 
@@ -94,13 +95,13 @@ Besides its `type`, the `host` can set:
 
 `VTT.<vtt>.packages` says what {ref}`pdt_tlc_vtt_install` installs besides the project's module. All of it is optional:
 
-| Setting | What it is |
-| --- | --- |
-| `system` | The system to install, by id, such as `dnd5e`. Unless set, the one that suits the project's module best. |
-| `modules` | More modules to install, by id, such as `["dice-so-nice"]`. |
-| `overrides` | Corrections to what packages' authors declared, each with a `reason`. |
-| `running` | What to do when the VTT is running: `auto` (the default) stops it, installs and starts it again; `block` refuses; `warn` installs and says to restart it. |
-| `removal` | What to do with packages the setup no longer needs: `auto` (the default) removes those {{pdt}} installed; `never` removes none; `remove` removes every one, even those installed by hand. |
+| Setting     | What it is                                                                                                                                                                                |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `system`    | The system to install, by id, such as `dnd5e`. Unless set, the one that suits the project's module best.                                                                                  |
+| `modules`   | More modules to install, by id, such as `["dice-so-nice"]`.                                                                                                                               |
+| `overrides` | Corrections to what packages' authors declared, each with a `reason`.                                                                                                                     |
+| `running`   | What to do when the VTT is running: `auto` (the default) stops it, installs and starts it again; `block` refuses; `warn` installs and says to restart it.                                 |
+| `removal`   | What to do with packages the setup no longer needs: `auto` (the default) removes those {{pdt}} installed; `never` removes none; `remove` removes every one, even those installed by hand. |
 
 {{pdt}} chooses each package's version. An override corrects the releases of a `package` (`module:<id>` or `system:<id>`), all of them or the `versions` it lists, and is one of three kinds:
 
@@ -139,8 +140,8 @@ An explanation that leans on an override gives its reason, as "(override: breaks
 
 ## Environment variables
 
-| Variable | Setting |
-| --- | --- |
+| Variable        | Setting                                                                              |
+| --------------- | ------------------------------------------------------------------------------------ |
 | `PDT_LOG_LEVEL` | `Logging.level`: one of `error`, `warn`, `info`, `http`, `verbose`, `debug`, `silly` |
 
 An environment variable overrides every configuration file. An empty variable is ignored.

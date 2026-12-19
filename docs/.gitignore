@@ -1,0 +1,4 @@
+# Written by @mondarth/create-docs for the documentation set pdt/developer. To
+# bring it up to date, run `pnpm exec create-docs --dir docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+_build/

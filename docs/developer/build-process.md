@@ -11,7 +11,7 @@ The repository is a [pnpm workspace](https://pnpm.io/workspaces). Each package l
 | Directory | What it holds |
 | --- | --- |
 | `packages/pdt` | The {program}`pdt` command line tool (`@mondarth/pdt`): its source, tests, test data, messages and build configuration |
-| `packages/fvtt-resolver` | `@mondarth/fvtt-resolver`, the library that works out which versions of Foundry VTT, systems and modules go together, published to npm on its own (see {doc}`fvtt-resolver/index`) |
+| `packages/fvtt-resolver` | `@mondarth/fvtt-resolver`, the library that works out which versions of Foundry VTT, systems and modules go together, published to npm on its own (see [](fvtt-resolver/index.md)) |
 | the root | What the whole repository shares: the workspace (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`), the TypeScript, ESLint, Prettier and Vitest settings, the git hooks, commitlint and semantic-release, the workflows, these docs, and `tests/`, which checks that tooling |
 
 Paths in the developer documentation about {program}`pdt`'s code, such as `src/main.ts` or `tests/unit/`, are relative to `packages/pdt`.
@@ -60,7 +60,7 @@ In `tsconfig.json` the entry `"paths"` (see [Paths](https://www.typescriptlang.o
 
 Paths defined in `tsconfig.json` are used by the typescript transpiler (and consequently any language server).
 
-These `paths` are also used during testing (see {doc}`testing`)
+These `paths` are also used during testing (see [](testing.md))
 
 The paths are repeated in `vite.config.ts` for use during the build.
 

@@ -181,6 +181,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
+      '@mondarth/create-docs':
+        specifier: ^1.0.1
+        version: 1.0.1
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@25.0.9(@typescript/typescript6@6.0.2)(supports-color@7.2.0))
@@ -972,6 +975,11 @@ packages:
 
   '@lix-js/sdk@0.20.1':
     resolution: {integrity: sha512-oscOFP8Cr1My6Wh2KVYC9+aJ1mHs+d7vnD+7PPJaA4L+Y1FR37Sm99SrFGfvUizaj/XtRi2GlDF2IOFt9iXMNQ==}
+
+  '@mondarth/create-docs@1.0.1':
+    resolution: {integrity: sha512-/CEwur6Kyizm/oD+LuK3kOrViJK2MziSXVll0h/hnhkSQFVxpv54N+syet02/8SIYtgk6ya33nAoxZOzdzmT2w==}
+    engines: {node: '>=24'}
+    hasBin: true
 
   '@mondarth/create-fvtt-module@0.4.2':
     resolution: {integrity: sha512-kS5c6P33+IJCa/OFpYodp+Vxn24pGBLgz//YK7tC+jclWrLASTgPXuYwrtrc9cizy/nabpjXiTP0jWmnJQ2CJQ==}
@@ -5038,6 +5046,8 @@ snapshots:
       '@bytecodealliance/jco-transpile': 0.13.0
       binaryen: 130.0.0
       fflate: 0.8.3
+
+  '@mondarth/create-docs@1.0.1': {}
 
   '@mondarth/create-fvtt-module@0.4.2(@types/node@24.19.2)':
     dependencies:

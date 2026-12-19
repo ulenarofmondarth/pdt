@@ -6,7 +6,7 @@ This project is hosted at <https://github.com/ulenarofmondarth/pdt>. It is licen
 I recommend you create a fork of this repository if you intend to modify the source code.
 :::
 
-This page describes what the repository needs on GitHub for the workflows in {doc}`ci-cd` to work.
+This page describes what the repository needs on GitHub for the workflows in [](ci-cd.md) to work.
 
 ## Branches
 

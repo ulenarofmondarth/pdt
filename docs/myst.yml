@@ -1,0 +1,41 @@
+# mystmd's configuration for pdt developer guide: its contents (project.toc), each page listed, the first its home; and
+# the toolchain image's site template and Mondarth's plugins, which its build needs. The set's own, to add to.
+version: 1
+project:
+  title: 'pdt developer guide'
+  plugins:
+    - /opt/mondarth/plugins/mondarth.mjs
+  toc:
+    - file: 'index.md'
+    - title: "'For Developers:'"
+      children:
+        - file: 'developer/index.md'
+          children:
+            - file: 'developer/setup.md'
+            - file: 'developer/development-workflow.md'
+            - file: 'developer/testing.md'
+            - file: 'developer/i18n.md'
+            - file: 'developer/logging.md'
+            - file: 'developer/configuration.md'
+            - file: 'developer/commands.md'
+            - file: 'developer/vtt.md'
+            - file: 'developer/fvtt-resolver/index.md'
+              children:
+                - file: 'developer/fvtt-resolver/domain.md'
+                - file: 'developer/fvtt-resolver/resolution.md'
+                - file: 'developer/fvtt-resolver/sources.md'
+                - file: 'developer/fvtt-resolver/api.md'
+                - file: 'developer/fvtt-resolver/questions.md'
+                - file: 'developer/fvtt-resolver/package.md'
+            - file: 'developer/build-process.md'
+            - file: 'developer/code-control.md'
+            - file: 'developer/ci-cd.md'
+            - file: 'developer/github-setup.md'
+            - file: 'developer/faq.md'
+            - file: 'developer/contributing.md'
+    - file: 'glossary.md'
+site:
+  template: /opt/mondarth/theme
+  options:
+    # Each page's address keeps its folders: developer/setup.md is developer/setup/.
+    folders: true

@@ -5,7 +5,7 @@
 [![CodeQL](https://github.com/ulenarofmondarth/pdt/actions/workflows/codeql.yml/badge.svg?branch=dev)](https://github.com/ulenarofmondarth/pdt/actions/workflows/codeql.yml)
 [![Unit coverage](https://img.shields.io/codecov/c/github/ulenarofmondarth/pdt/dev?flag=pdt&label=unit%20coverage&logo=codecov)](https://app.codecov.io/gh/ulenarofmondarth/pdt/tree/dev?flags%5B0%5D=pdt)
 [![Latest release](https://img.shields.io/github/v/release/ulenarofmondarth/pdt?filter=!%40mondarth%2Ffvtt-resolver-*)](https://github.com/ulenarofmondarth/pdt/releases/latest)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://ulenarofmondarth.github.io/pdt/)
+[![Docs](https://img.shields.io/badge/docs-docs.mondarth.com-blue)](https://docs.mondarth.com/pdt/cli/latest/)
 [![License: MIT](https://img.shields.io/github/license/ulenarofmondarth/pdt)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24-brightgreen?logo=node.js&logoColor=white)](packages/pdt/package.json)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
@@ -57,9 +57,14 @@ Messages are written in English and translated into German, French and Spanish.
 
 ## Documentation
 
-User and developer documentation is published at <https://ulenarofmondarth.github.io/pdt/>.
+The user guide is published on docs.mondarth.com, for each version, at <https://docs.mondarth.com/pdt/cli/latest/>. The developer guide, for working on `pdt` itself, is published at <https://ulenarofmondarth.github.io/pdt/>.
 
-The sources are in [`docs/`](docs/). To build them locally run `pnpm build:docs`, or `pnpm devserve:docs` for a live preview on <http://localhost:8088>. Both run inside Docker; no Python is needed on your machine.
+Both are built with mystmd, inside Docker:
+
+| Guide           | Sources                                    | Build                       | Live preview (<http://localhost:8000>) |
+| --------------- | ------------------------------------------ | --------------------------- | -------------------------------------- |
+| User guide      | [`packages/pdt/docs/`](packages/pdt/docs/) | `pnpm docs:cli:build`       | `pnpm docs:cli:dev`                    |
+| Developer guide | [`docs/`](docs/)                           | `pnpm docs:developer:build` | `pnpm docs:developer:dev`              |
 
 ## Contributing
 

@@ -2,10 +2,14 @@
 
 ```{glossary}
 Continuous Integration
+: A development lifecycle approach that advocates frequent automated build, test, and release.
+
 CI
-  A development lifecycle approach that advocates frequent automated build, test, and release.
+: See {term}`Continuous Integration`.
 
 Package Under Development
+: The package being developed.
+
 PUD
-  The package being developed.
+: See {term}`Package Under Development`.
 ```

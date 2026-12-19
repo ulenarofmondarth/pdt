@@ -56,7 +56,7 @@ It is tested on the examples in pub's documentation, and against brute force: on
 
 ### Encoding the domain
 
-The constraints of {doc}`domain` map directly onto PubGrub's incompatibilities:
+The constraints of [](domain.md) map directly onto PubGrub's incompatibilities:
 
 | Constraint | Incompatibility |
 | --- | --- |
@@ -96,6 +96,7 @@ The solver tells the provider which versions are decided so far, so that a prefe
 
 Preferences only order the candidates, so they do not change the algorithm. The same requirements, universe and policy always give the same setup.
 
+(resolving-in-rounds)=
 ## Resolving in rounds
 
 The solver needs a release's manifest to know its relationships, but loading every manifest of every package up front would cost far more requests than a question needs (see [Request budget](sources.md#request-budget)). So the universe holds *listed* releases, whose manifests are not yet loaded, and resolution proceeds in rounds:
@@ -148,4 +149,4 @@ pdt will want a lockfile: what was installed, so that the next install gives the
 - the caller passes the locked versions back as pins, or as preferences when upgrading;
 - a resolution can carry the universe it used, so it can be replayed offline.
 
-Where the file lives and what it looks like is pdt's business (see {doc}`api`).
+Where the file lives and what it looks like is pdt's business (see [](api.md)).

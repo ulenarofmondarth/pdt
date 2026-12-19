@@ -1,17 +1,25 @@
-# Documentation toolchain. Run from the repository root:
+# Written by @mondarth/create-docs for the documentation set pdt/developer. To
+# bring it up to date, run `pnpm exec create-docs --dir docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
 #
-#   pnpm build:docs      build the HTML into docs/_build/html
-#   pnpm devserve:docs   live preview on http://localhost:8088
+#   pnpm docs:developer:build   build the HTML into docs/_build/html
+#   pnpm docs:developer:dev     live preview on http://localhost:8000 (DOCS_PORT), reloading through 8001
+#                                    (DOCS_RELOAD_PORT, the same in the container, as each page names it)
+#
+# The toolchain image is the newest of its major version: `docker compose -f docs/compose.yaml pull` fetches it.
+name: docs-pdt-developer
+
 services:
   docs:
-    build:
-      context: .
-    image: pdt-docs
-    # Build as the calling user so the output is not owned by root.
+    image: ${DOCS_IMAGE:-ghcr.io/mondarth/myst:0}
+    # Build as the calling user, so that the output is not owned by root.
     user: '${DOCS_UID:-1000}:${DOCS_GID:-1000}'
     volumes:
       - .:/docs
-      # Read by conf.py for the version the documentation describes.
-      - ../packages/pdt/package.json:/pdt/package.json:ro
+    environment:
+      # The version the documentation describes; a release build sets it.
+      DOCS_VERSION: ${DOCS_VERSION:-dev}
+      DOCS_RELOAD_PORT: ${DOCS_RELOAD_PORT:-8001}
     ports:
-      - '${DOCS_PORT:-8088}:8000'
+      - '${DOCS_PORT:-8000}:8000'
+      - '${DOCS_RELOAD_PORT:-8001}:${DOCS_RELOAD_PORT:-8001}'

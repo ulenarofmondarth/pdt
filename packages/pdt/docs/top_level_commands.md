@@ -122,25 +122,25 @@ If a required answer is missing or a value is not acceptable, {program}`pdt` sto
 
 These are the generator's answers. They are used only when a new module is created. If any of them, or `--yes`, is given for a directory that already has content, {program}`pdt` warns that no module is generated and names the options it ignored; the directory is still initialised. {command}`pdt init --help` always lists the current set.
 
-| Option | Answer | Default |
-| --- | --- | --- |
-| `--module-id` | The Foundry package ID | The directory name, if it is a valid ID |
-| `--module-title` | The title shown in Foundry | Derived from the module ID |
-| `--description` | One-line description | None; required |
-| `--author-name` | Author name | Your git `user.name`; required if that is not set |
-| `--author-email` | Author email, published in `module.json` | Empty |
-| `--author-url` | Author website | Empty |
-| `--author-discord` | Author Discord username | Empty |
-| `--github-owner` | GitHub user or organisation that will own the repository | None; required |
-| `--repo-name` | GitHub repository name | The module ID |
-| `--foundry-version` | Foundry VTT build to develop and test against | The generator's current default |
-| `--system-id` | Game system for the end-to-end test world | `dnd5e` |
-| `--system-url` | Release `.zip` of that system, pinned for the tests | Known for `dnd5e`; required for any other system |
-| `--restrict-to-system` | Whether the module requires that game system | No |
-| `--language` | `typescript` or `javascript` | `typescript` |
-| `--ui-framework` | `svelte`, `lit` or `none` | `svelte` |
-| `--git-init` | Initialise a git repository in the new project | Yes |
-| `--install` | Run `pnpm install` in the new project | Yes |
+| Option                 | Answer                                                   | Default                                           |
+| ---------------------- | -------------------------------------------------------- | ------------------------------------------------- |
+| `--module-id`          | The Foundry package ID                                   | The directory name, if it is a valid ID           |
+| `--module-title`       | The title shown in Foundry                               | Derived from the module ID                        |
+| `--description`        | One-line description                                     | None; required                                    |
+| `--author-name`        | Author name                                              | Your git `user.name`; required if that is not set |
+| `--author-email`       | Author email, published in `module.json`                 | Empty                                             |
+| `--author-url`         | Author website                                           | Empty                                             |
+| `--author-discord`     | Author Discord username                                  | Empty                                             |
+| `--github-owner`       | GitHub user or organisation that will own the repository | None; required                                    |
+| `--repo-name`          | GitHub repository name                                   | The module ID                                     |
+| `--foundry-version`    | Foundry VTT build to develop and test against            | The generator's current default                   |
+| `--system-id`          | Game system for the end-to-end test world                | `dnd5e`                                           |
+| `--system-url`         | Release `.zip` of that system, pinned for the tests      | Known for `dnd5e`; required for any other system  |
+| `--restrict-to-system` | Whether the module requires that game system             | No                                                |
+| `--language`           | `typescript` or `javascript`                             | `typescript`                                      |
+| `--ui-framework`       | `svelte`, `lit` or `none`                                | `svelte`                                          |
+| `--git-init`           | Initialise a git repository in the new project           | Yes                                               |
+| `--install`            | Run `pnpm install` in the new project                    | Yes                                               |
 
 The yes or no options can be turned off with a `no-` prefix, for example `--no-git-init`.
 
@@ -260,7 +260,7 @@ Outside a project, it does the same for every project registered in your user ru
 
 {command}`config <get|set|clear>`
 
-Shows and changes the configuration (see {doc}`configuration`). A setting is named by its key: the path to it, its parts separated by dots, such as `Logging.level` or `VTT.arcane-ledger.server.version`. A key can also name a group of settings, such as `Logging` or `VTT.arcane-ledger`.
+Shows and changes the configuration (see [](configuration.md)). A setting is named by its key: the path to it, its parts separated by dots, such as `Logging.level` or `VTT.arcane-ledger.server.version`. A key can also name a group of settings, such as `Logging` or `VTT.arcane-ledger`.
 
 (pdt_tlc_config_get)=
 
@@ -295,16 +295,16 @@ A group is shown in the format chosen with `--format`.
 
 : How to show a group of settings. Default: `flat`.
 
-  `flat`
-  : A line for each setting: its full key, a space, then its value. Strings are quoted; lists are shown as JSON.
+`flat`
+: A line for each setting: its full key, a space, then its value. Strings are quoted; lists are shown as JSON.
 
     ```text
     Logging.filename "pdt.log"
     Logging.level "warn"
     ```
 
-  `tree`
-  : The keys as a tree, each value after its name.
+`tree`
+: The keys as a tree, each value after its name.
 
     ```text
     Logging
@@ -312,37 +312,37 @@ A group is shown in the format chosen with `--format`.
     └── level: "warn"
     ```
 
-  `json`
-  : The settings as JSON.
+`json`
+: The settings as JSON.
 
-  `yml`
-  : The settings as YAML.
+`yml`
+: The settings as YAML.
 
-  For a single setting, `json` and `yml` show its value serialised (a string quoted in JSON, for example); `flat` and `tree` show it alone.
+For a single setting, `json` and `yml` show its value serialised (a string quoted in JSON, for example); `flat` and `tree` show it alone.
 
 `--show-source`
 
 : Add where each value comes from after it, in brackets: `[default]`, `[user]`, `[project]`, `[environment]` or `[cli]` (from `--config`). Shown by `flat` and `tree`, and for a single setting; ignored by `json` and `yml`.
 
-  ```text
-  $ pdt config get Logging --show-source
-  Logging.filename "pdt.log" [default]
-  Logging.level "debug" [user]
-  ```
+```text
+$ pdt config get Logging --show-source
+Logging.filename "pdt.log" [default]
+Logging.level "debug" [user]
+```
 
-  A value from a secrets file shows `[user-secrets]` or `[project-secrets]`.
+A value from a secrets file shows `[user-secrets]` or `[project-secrets]`.
 
 `--print-secrets`
 
 : Show secret settings as they are. Without it, each is shown as `*****`, in every format (see {ref}`pdt_conf_secrets`).
 
-  ```text
-  $ pdt config get FOUNDRY
-  FOUNDRY.username "*****"
-  FOUNDRY.password "*****"
-  $ pdt config get FOUNDRY.password --print-secrets
-  hunter2
-  ```
+```text
+$ pdt config get FOUNDRY
+FOUNDRY.username "*****"
+FOUNDRY.password "*****"
+$ pdt config get FOUNDRY.password --print-secrets
+hunter2
+```
 
 (pdt_tlc_config_set)=
 
@@ -360,11 +360,11 @@ Sets a value in a configuration file, creating the file if there is none. Inside
 
 : The value. Text the setting accepts as it is stays text, so `pdt config set VTT.arcane-ledger.server.version 13` sets the string `"13"`. Anything else is read as JSON, so a number, a list or a group can be given:
 
-  ```shell
-  pdt config set VTT.arcane-ledger.server '{"hostname": "vtt.local", "port": 8080}'
-  ```
+```shell
+pdt config set VTT.arcane-ledger.server '{"hostname": "vtt.local", "port": 8080}'
+```
 
-  Quote a value with spaces or characters your shell treats specially.
+Quote a value with spaces or characters your shell treats specially.
 
 Nothing is written if the key is not a setting, or if the configuration with the new value would be invalid; {{pdt}} names the problem and stops with an error. Other settings in the file are kept.
 
@@ -464,7 +464,7 @@ By default the `DST` is deleted before the export, see `--keep`.
 
 --keep
 
-: Leaves the `DST` intact at the start of the export. Existing files *are* overwritten but none are deleted.
+: Leaves the `DST` intact at the start of the export. Existing files _are_ overwritten but none are deleted.
 
 ### pack reconcile
 
@@ -576,6 +576,7 @@ Stops the VTT, as `stop` does, then starts it, as `start` does, so that it runs 
 {command}`vtt install [vtt] [--dry-run] [--upgrade]`
 
 Works out the packages the VTT needs, shows what installing them takes, and installs them into the VTT's data. It installs:
+
 - the project's module, read from its `module.json`;
 - the system and modules the VTT's `packages` setting names (see {ref}`pdt_conf_vtt_packages`);
 - every module they require, and a system they run in;
@@ -621,6 +622,7 @@ The next install keeps the versions the lockfile records, as long as they still 
 #### Packages no longer needed
 
 The VTT's `packages.removal` setting says what happens to packages the setup no longer needs (see {ref}`pdt_conf_vtt_packages`):
+
 - `auto` (the default) removes those the lockfile says {{pdt}} installed, and leaves anything you installed yourself;
 - `never` removes nothing, and lists the packages {{pdt}} installed that are no longer needed;
 - `remove` removes every package the setup does not need, even those you installed by hand.
@@ -630,6 +632,7 @@ The project's own module is never removed.
 #### A running VTT
 
 The VTT's `packages.running` setting says what happens when it is running:
+
 - `auto` (the default) stops it, installs, and starts it again;
 - `block` refuses to install, until you stop it;
 - `warn` installs, and tells you to restart it so that Foundry VTT loads the changes.

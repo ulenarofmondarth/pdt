@@ -1,0 +1,19 @@
+{
+  "version": "1.0.1",
+  "layout": {
+    "name": "cli",
+    "tagPrefix": "@mondarth/pdt-v",
+    "branch": "main",
+    "publish": "workflow"
+  },
+  "files": {
+    "packages/pdt/docs/.gitignore": "2e78945a7d452c82f611dfc443c37c49d2d59ee01980ea482afd568dfbd8f4ab",
+    "packages/pdt/docs/compose.yaml": "5dd263c5cf428ca68984c80210a29fd50557520306efa67b65c8229ddd2679f4",
+    ".github/workflows/docs-pdt-cli.yml": "6b3b81fdb229285e288fdd2732462c021ef74d5640b293089c56cc9ef44ac51e"
+  },
+  "scripts": {
+    "docs:cli:build": "pnpm run --if-present docs:cli:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",
+    "docs:cli:dev": "pnpm run --if-present docs:cli:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --service-ports docs mondarth-docs livehtml",
+    "docs:cli:check": "create-docs check --dir packages/pdt/docs"
+  }
+}

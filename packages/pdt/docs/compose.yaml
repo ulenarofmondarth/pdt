@@ -1,0 +1,25 @@
+# Written by @mondarth/create-docs for the documentation set pdt/cli. To
+# bring it up to date, run `pnpm exec create-docs --dir packages/pdt/docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+#
+#   pnpm docs:cli:build   build the HTML into packages/pdt/docs/_build/html
+#   pnpm docs:cli:dev     live preview on http://localhost:8000 (DOCS_PORT), reloading through 8001
+#                                    (DOCS_RELOAD_PORT, the same in the container, as each page names it)
+#
+# The toolchain image is the newest of its major version: `docker compose -f packages/pdt/docs/compose.yaml pull` fetches it.
+name: docs-pdt-cli
+
+services:
+  docs:
+    image: ${DOCS_IMAGE:-ghcr.io/mondarth/myst:0}
+    # Build as the calling user, so that the output is not owned by root.
+    user: '${DOCS_UID:-1000}:${DOCS_GID:-1000}'
+    volumes:
+      - .:/docs
+    environment:
+      # The version the documentation describes; a release build sets it.
+      DOCS_VERSION: ${DOCS_VERSION:-dev}
+      DOCS_RELOAD_PORT: ${DOCS_RELOAD_PORT:-8001}
+    ports:
+      - '${DOCS_PORT:-8000}:8000'
+      - '${DOCS_RELOAD_PORT:-8001}:${DOCS_RELOAD_PORT:-8001}'

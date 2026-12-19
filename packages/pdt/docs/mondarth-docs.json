@@ -1,0 +1,15 @@
+{
+  "product": "pdt",
+  "set": "cli",
+  "title": "pdt",
+  "audience": "public",
+  "author": "Ulenar of Mondarth",
+  "source": "https://github.com/ulenarofmondarth/pdt",
+  "version": {
+    "from": "packages/pdt/package.json"
+  },
+  "substitutions": {
+    "pdt": "{program}`pdt`",
+    "LSP": "{abbr}`LSP (Language Server Protocol)`"
+  }
+}

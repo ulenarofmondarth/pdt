@@ -1,0 +1,26 @@
+# mystmd's configuration for pdt: its contents (project.toc), each page listed, the first its home; and
+# the toolchain image's site template and Mondarth's plugins, which its build needs. The set's own, to add to.
+version: 1
+project:
+  title: 'pdt'
+  plugins:
+    - /opt/mondarth/plugins/mondarth.mjs
+  toc:
+    - file: 'index.md'
+    - title: "'Content:'"
+      children:
+        - file: 'installing.md'
+        - file: 'configuration.md'
+        - file: 'cli.md'
+          children:
+            - title: "'Content:'"
+              children:
+                - file: 'top_level_commands.md'
+        - file: 'how-to/stuff.md'
+        - file: 'future.md'
+    - file: 'glossary.md'
+site:
+  template: /opt/mondarth/theme
+  options:
+    # Each page's address keeps its folders: developer/setup.md is developer/setup/.
+    folders: true

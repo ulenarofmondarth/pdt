@@ -1,0 +1,15 @@
+{
+  "product": "pdt",
+  "set": "developer",
+  "title": "pdt developer guide",
+  "audience": "internal",
+  "author": "Ulenar of Mondarth",
+  "source": "https://github.com/ulenarofmondarth/pdt",
+  "version": {
+    "from": "packages/pdt/package.json"
+  },
+  "substitutions": {
+    "pdt": "{program}`pdt`",
+    "LSP": "{abbr}`LSP (Language Server Protocol)`"
+  }
+}
