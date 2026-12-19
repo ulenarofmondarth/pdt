@@ -121,15 +121,11 @@ jobs:
           path: packages/*/dist
           retention-days: 7
 
-  docs:
-    name: Docs
-    uses: ./.github/workflows/docs.yml
-
   # A single required check for branch protection.
   ci-passed:
     name: CI passed
     if: ${{ always() }}
-    needs: [commits, typecheck, lint, unit, build, docs]
+    needs: [commits, typecheck, lint, unit, build]
     runs-on: ubuntu-latest
     steps:
       - name: Check that every job passed (or was skipped)

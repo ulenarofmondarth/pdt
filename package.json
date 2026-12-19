@@ -26,8 +26,6 @@
     "test:coverage": "pnpm test:repo && pnpm -r test:coverage",
     "test:cli": "pnpm -r test:cli",
     "prepare": "husky",
-    "build:docs": "DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs make html",
-    "devserve:docs": "DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --service-ports docs make livehtml",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint-staged": "lint-staged",
@@ -37,7 +35,13 @@
     "typecheck:fallback": "tsc6 --noEmit && pnpm -r typecheck:fallback",
     "release": "pnpm --recursive --workspace-concurrency=1 exec semantic-release",
     "release:dry-run": "pnpm --recursive --workspace-concurrency=1 exec semantic-release --dry-run --no-ci",
-    "commit": "cz"
+    "commit": "cz",
+    "docs:cli:build": "pnpm run --if-present docs:cli:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",
+    "docs:cli:dev": "pnpm run --if-present docs:cli:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --service-ports docs mondarth-docs livehtml",
+    "docs:cli:check": "create-docs check --dir packages/pdt/docs",
+    "docs:developer:build": "pnpm run --if-present docs:developer:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",
+    "docs:developer:dev": "pnpm run --if-present docs:developer:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --service-ports docs mondarth-docs livehtml",
+    "docs:developer:check": "create-docs check --dir docs"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^8.1.2",
@@ -45,6 +49,7 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@mondarth/create-docs": "^1.0.1",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^11.0.1",

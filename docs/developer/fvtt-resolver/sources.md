@@ -1,6 +1,6 @@
 # Sources
 
-The solver sees only a universe of releases (see {doc}`domain`). Building that universe means:
+The solver sees only a universe of releases (see [](domain.md)). Building that universe means:
 - fetching manifests;
 - finding which releases exist;
 - caching what was found.
@@ -46,8 +46,8 @@ Manifests
 
 This is the one source that covers premium packages, and it gives most packages' history without touching GitHub. Two limits:
 
-- **Downloads of premium packages need the user's licence.** Foundry asks `https://foundryvtt.com/_api/packages/auth` with it. The resolver can include premium packages in a resolution, but an install plan marks them "install through Foundry VTT" (see {doc}`questions`, question 16).
-- **The version list may not be complete.** dnd5e lists 28 versions, mostly the last patch of each minor. That may be what its authors chose to list (see {doc}`questions`, "Still to verify"). Where the history matters, the GitHub or GitLab adapter fills the gaps.
+- **Downloads of premium packages need the user's licence.** Foundry asks `https://foundryvtt.com/_api/packages/auth` with it. The resolver can include premium packages in a resolution, but an install plan marks them "install through Foundry VTT" (see [](questions.md), question 16).
+- **The version list may not be complete.** dnd5e lists 28 versions, mostly the last patch of each minor. That may be what its authors chose to list (see [](questions.md), "Still to verify"). Where the history matters, the GitHub or GitLab adapter fills the gaps.
 
 The listing's `minimum` and `verified` for a version can be edited on the website after release. Foundry widens an installed package's compatibility from them. The `listingCompatibility` policy decides whether they win over the manifest's.
 
@@ -85,7 +85,7 @@ Foundry VTT release notes
 : `https://foundryvtt.com/releases/` lists every build (`Release 14.369`) with its channel (stable, testing, development, prototype). It is an HTML page, so the adapter scrapes it, and fails loudly when the layout changes.
 
 felddy/foundryvtt images
-: pdt runs Foundry in a container from felddy/foundryvtt, tagged with the core version (`14.368`). The Docker Hub tag list (`https://hub.docker.com/v2/repositories/felddy/foundryvtt/tags`) says which builds have an image. Not every build does: 14.362 has release notes but no image, and neither have generation 14's testing, development and prototype builds, though generation 13's testing builds have. pdt turns the difference into core limits, each with its reason (see {doc}`domain`).
+: pdt runs Foundry in a container from felddy/foundryvtt, tagged with the core version (`14.368`). The Docker Hub tag list (`https://hub.docker.com/v2/repositories/felddy/foundryvtt/tags`) says which builds have an image. Not every build does: 14.362 has release notes but no image, and neither have generation 14's testing, development and prototype builds, though generation 13's testing builds have. pdt turns the difference into core limits, each with its reason (see [](domain.md)).
 
   The list holds thousands of tags (2,941 on 21 October 2026), mostly `sha-…` and dependabot builds, but it can be filtered by name: `?name=14.` gives a generation's tags in one request. pdt keeps only the tags that are exactly a release's version, so that each build has one image tag or none: `14.368` is build 14.368, while `14.368.0`, `14`, `latest` and the rest are ignored.
 
@@ -128,6 +128,7 @@ The source set takes the first of these that names the version:
 
 On 21 October 2026, with every source, this found a URL for socketlib, lib-wrapper, dae, midi-qol, monks-tokenbar and dice-so-nice. times-up got none: its listing, its manifest and its download all point at the `master` branch, and it publishes no GitLab releases.
 
+(manifests-from-zips)=
 ### Manifests from zips
 
 A package's zip always holds its manifest, as Foundry installs it. So when a release's manifest cannot be fetched, or is of another release, and its zip is known, the manifest is read from the zip instead. The release is loaded as usual, with the zip as its `origin` and its `download`.
@@ -143,6 +144,7 @@ On 21 October 2026, dae 14.0.10's manifest on GitLab could not be read; its zip'
 
 Building is asynchronous and can fail partway: a URL is gone, or a rate limit is hit. Failures do not abort the build. They are recorded in the universe, as "releases of other-module could not be listed: HTTP 404". Explanations can then point at missing information as well as at constraints: "no release of other-module is known that supports core 14 (its releases could not be listed)".
 
+(request-budget)=
 ## Request budget
 
 The aim is to keep the requests to each source few, not to tune for scale. An estimate for a large installation:
@@ -169,6 +171,7 @@ Release downloads, where most manifests are, are not API calls. Whether they hav
 
 Each source has a budget per run: the most requests it may make, and how many at a time. When a budget runs out, building stops for that source and records a gap ("GitHub rate limit reached; history of other-module not listed"), as for any other failure.
 
+(caching-and-offline-use)=
 ## Caching and offline use
 
 - **A fetched manifest:** a version's manifest does not change once published, so it is cached for good.
@@ -182,8 +185,9 @@ Requests to Foundry's servers follow Foundry's own manners:
 - at most 8 detail requests at a time;
 - a `User-Agent` naming the resolver.
 
-See {doc}`questions`, question 15.
+See [](questions.md), question 15.
 
+(keeping-the-cache-fresh)=
 ### Keeping the cache fresh
 
 The cache need not wait for a question. A refresher keeps it current in the background, and the resolver then reads only from the cache. However often users ask, Foundry's servers see about one small request every few minutes from each refresher. The index makes this cheap, because it says what has changed:
@@ -222,6 +226,7 @@ Inside Foundry's process, the task must never harm the server:
 
 A single mirror shared by every user would reduce requests further (see [A shared mirror](#a-shared-mirror)).
 
+(a-shared-mirror)=
 ## A shared mirror
 
 A mirror is a central cache: a separate project, not part of this one, that keeps Foundry's package data and serves it to everyone. To the resolver it is one more source, an adapter whose only option is the mirror's URL. The core and the other adapters do not change, and no user needs the mirror.
@@ -266,7 +271,7 @@ The mirror publishes the resolver's own serialised universe: core releases, rele
 ### Cautions
 
 Terms and content
-: A mirror republishes Foundry's data, so it waits on Foundry's terms of use (see {doc}`questions`, question 15).
+: A mirror republishes Foundry's data, so it waits on Foundry's terms of use (see [](questions.md), question 15).
   - **It carries only what resolving needs:** ids, versions, compatibility, relationships and manifest URLs.
   - **It carries none of the authors' content:** no descriptions, media or other text.
   - **Premium packages:** whether even their compatibility may be republished is worth asking Foundry about on its own.
@@ -301,10 +306,11 @@ Browser support is required, so the sources use only `fetch`, with no Node built
 | Foundry release notes (`foundryvtt.com`) | core releases | no |
 | Docker Hub | image tags | no |
 
-So every adapter takes a `fetch` supplied by the caller. Node passes the global one. A browser tool passes one that goes through a proxy, reads a mirror that sends CORS headers (see [A shared mirror](#a-shared-mirror)), or builds no universe at all and loads one made elsewhere. The core runs in a browser unchanged. See {doc}`questions`, question 14.
+So every adapter takes a `fetch` supplied by the caller. Node passes the global one. A browser tool passes one that goes through a proxy, reads a mirror that sends CORS headers (see [A shared mirror](#a-shared-mirror)), or builds no universe at all and loads one made elsewhere. The core runs in a browser unchanged. See [](questions.md), question 14.
 
 A download that CORS blocks fails as a network error. The release it was for stays listed, marked `loadFailed`, and `check` reports it among the releases checked from their listing (see [Resolving in rounds](resolution.md#resolving-in-rounds)). The gaps name each URL that failed.
 
+(through-a-cors-proxy)=
 ### Through a CORS proxy
 
 `proxiedFetch(fetch, proxy)` sends every request through a proxy. `proxy` is a template, such as `https://proxy.example/?url={url}`, in which `{url}` becomes the target, percent-encoded, or a function from the target to the proxy's URL. Encoding matters: unencoded, a GitLab project path's `%2F` is decoded on the way, so GitLab answers 404, and Docker Hub's `&name=14.` ends the proxy's own parameter, so Docker Hub returns every tag unfiltered.
@@ -327,6 +333,7 @@ Checked with [corsproxy](https://github.com/melihbirim/corsproxy) (commit 6fc411
 - `ALLOWED_HOSTS`, `RATE_LIMIT_PER_MINUTE` and `DAILY_REQUEST_LIMIT` can each make requests fail partway through a run. The sources load up to eight manifests at a time.
 - For [manifests from zips](#manifests-from-zips), it forwards `Range` and passes on the parts, but does not expose `Content-Range` to the page (by its source; not run). Without the size, the end of a zip is asked for from the end, which GitLab allows and GitHub's file storage refuses: in a browser, GitHub zips cannot be read through it. A proxy that sends `Access-Control-Expose-Headers: Content-Range` can read both.
 
+(a-proxy-for-a-foundry-module)=
 ### A proxy for a Foundry module
 
 When the browser tool is a Foundry VTT module, the Foundry server is the natural proxy: the module's page comes from it, so requests to it are same-origin and CORS does not arise. Foundry does not offer this, so the proxy is an addition, and only self-hosted servers can have it.
@@ -364,6 +371,7 @@ With pdt
 
 The core package (`@mondarth/fvtt-resolver`) contains no I/O at all. The sources are a subpath export of the same package, `@mondarth/fvtt-resolver/sources`, built on a `fetch` the caller gives. They would split into a package of their own only if they grew dependencies that users of the core should not have to install, such as zip reading.
 
+(as-built)=
 ### As built
 
 `httpClient({ fetch, cache, now, budget, userAgent })`

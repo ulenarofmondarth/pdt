@@ -1,0 +1,103 @@
+# Written by @mondarth/create-docs for the documentation set pdt/cli. To
+# bring it up to date, run `pnpm exec create-docs --dir packages/pdt/docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+#
+# pdt, published to docs.mondarth.com, at /pdt/cli/<version>/:
+#
+#   - at each release of the package it documents (packages/pdt/package.json), when the release workflow calls this
+#     one, with the release's tag as its ref; or when the release's tag (@mondarth/pdt-v<version>) is pushed, which starts
+#     it only if pushed with a token other than the default GITHUB_TOKEN, on a commit that does not say [skip ci], as a
+#     semantic-release commit does;
+#   - by hand (Actions > Docs: pdt > Run workflow): any versions, from any branch, tag or commit, as
+#     a correction to a version already released, built from its documentation maintenance branch, or the
+#     documentation of a release published after it. Each upload is a revision of its version: the newest is served.
+#
+# Pull requests that change the set build it.
+name: 'Docs: pdt'
+
+on:
+  pull_request:
+    paths:
+      - 'packages/pdt/docs/**'
+      - '.github/workflows/docs-pdt-cli.yml'
+  push:
+    tags:
+      - '@mondarth/pdt-v*'
+  workflow_call:
+    inputs:
+      versions:
+        description: The versions to publish as, separated by spaces (blank, the package's own)
+        type: string
+        default: ''
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is for)
+        type: string
+        default: ''
+    secrets:
+      MONDARTH_DOCS_KEY_PDT_CLI:
+        required: true
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: The versions to publish as, separated by spaces (blank, the package's own)
+        required: false
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is started on)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 'Build pdt'
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:cli:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the documentation
+        run: DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+
+  publish:
+    name: 'Publish pdt'
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:cli:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Each version's site output is built on its own, then uploaded, for docs.mondarth.com to render, each page's
+      # footer naming its version.
+      - name: Build and publish each version
+        run: |
+          versions="${VERSIONS:-$(pnpm exec create-docs version --dir packages/pdt/docs)}"
+          for version in ${versions}; do
+            rm -rf packages/pdt/docs/_build
+            DOCS_VERSION="${version}" DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f packages/pdt/docs/compose.yaml run --rm --no-deps -T docs mondarth-docs site
+            pnpm exec create-docs publish --dir packages/pdt/docs --version "${version}"
+          done
+        env:
+          VERSIONS: ${{ inputs.versions }}
+          MONDARTH_DOCS_KEY: ${{ secrets.MONDARTH_DOCS_KEY_PDT_CLI }}

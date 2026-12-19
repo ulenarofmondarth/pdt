@@ -6,16 +6,16 @@ From the first review (20 October 2026):
 
 | # | Question | Decision | Effect on the design |
 | --- | --- | --- | --- |
-| 1 | What are "declared valid combinations"? | The support matrix, overrides and pins serve for the first pass | As in {doc}`domain` |
+| 1 | What are "declared valid combinations"? | The support matrix, overrides and pins serve for the first pass | As in [](domain.md) |
 | 2 | Scope of the first version | As proposed: modules, systems, core, `requires`, `systems`, `conflicts`; check, resolve and explain. The matrix, upgrade, `recommends` as installs and worlds as dependencies come later | — |
 | 3 | Policy defaults | As proposed | See {ref}`policy` |
-| 4a | May the resolver read Foundry's website? | Yes: it is the only practical way to learn about premium packages | Foundry's public package index is a source (see {doc}`sources`) |
+| 4a | May the resolver read Foundry's website? | Yes: it is the only practical way to learn about premium packages | Foundry's public package index is a source (see [](sources.md)) |
 | 4b | Which sources to start with | GitHub, manifest URLs, local packages, and GitLab | GitLab adapter added |
 | 4c | Tokens for rate limits | Optional, for GitHub and GitLab | Each adapter takes an optional token. GitHub's API allows 60 requests an hour without one, so it is used only for history Foundry's details file lacks, and a token is recommended for large installations (see [Request budget](sources.md#request-budget)) |
-| 5 | Core release list | Fetch it, and match it against the felddy/foundryvtt images, since pdt can only run builds that have one | Core limits (see {doc}`domain`) |
-| 6 | Own solver or a library | Own PubGrub | As in {doc}`resolution` |
+| 5 | Core release list | Fetch it, and match it against the felddy/foundryvtt images, since pdt can only run builds that have one | Core limits (see [](domain.md)) |
+| 6 | Own solver or a library | Own PubGrub | As in [](resolution.md) |
 | 7 | Browsers | Essential | No Node built-ins in the core or the sources; see question 14 |
-| 8 | Lockfile | pdt's business | As in {doc}`api` |
+| 8 | Lockfile | pdt's business | As in [](api.md) |
 | 9 | Package version order | An option, defaulting to Foundry's order | `versionOrder` policy |
 
 From the second review (20 October 2026), accepting the proposals that came out of reading Foundry's source:
@@ -42,7 +42,7 @@ Checked against the source of Foundry VTT 14.368 (the server and client code in 
 | What a `requires` entry of type `system` or `world` means | Nothing: every check skips `requires` entries that are not modules | `base-package.mjs`, `base-world.mjs`, `client/applications/sidebar/apps/module-management.mjs` |
 | How relationship ranges are compared | With plain `isNewerVersion`, no generation form: `maximum: "4"` admits `4` but not `4.1.0`. A relationship's `verified` is not read | `base-package.mjs`, `testDependencyCompatibility`; `module-management.mjs` |
 | Pre-v10 manifest fields in v14 | Mapped: `name`, `author`, `minimumCoreVersion`, `compatibleCoreVersion`, `maximumCoreVersion`, `systems`. Not mapped: `dependencies`, which v14 ignores | `base-package.mjs`, the legacy key table |
-| Whether the package listing has an API for release history | Yes: a public, static package index and a details file per package, listing versions with a manifest URL each, premium packages included | `common/constants.mjs`, `dist/packages/package.mjs`; see {doc}`sources` |
+| Whether the package listing has an API for release history | Yes: a public, static package index and a details file per package, listing versions with a manifest URL each, premium packages included | `common/constants.mjs`, `dist/packages/package.mjs`; see [](sources.md) |
 | How Foundry resolves a dependency given by `id` only | From the installed packages, or the package index. A dependency with a `manifest` URL is fetched from it, which gives the newest release | `base-package.mjs`, `_testRequiredDependencies` |
 | Whether Foundry has a public list of core releases | No API without a licence (its update check sends the licence). The release notes page lists every build with its channel | `dist/core/update.mjs`; foundryvtt.com/releases/ |
 
@@ -50,7 +50,7 @@ Checked against the services themselves, on 21 October 2026:
 
 | Question | Finding | Where |
 | --- | --- | --- |
-| Which builds felddy/foundryvtt has images for | No fixed rule by channel: generation 13's testing builds have images, generation 14's testing, development and prototype builds have none, and some stable builds have none (14.362). So pdt reads the tags rather than assuming | Docker Hub's tag list; see {doc}`sources` |
+| Which builds felddy/foundryvtt has images for | No fixed rule by channel: generation 13's testing builds have images, generation 14's testing, development and prototype builds have none, and some stable builds have none (14.362). So pdt reads the tags rather than assuming | Docker Hub's tag list; see [](sources.md) |
 | How the release notes link old releases | By id, not version: `/releases/8.102` is 0.8.9. The link text gives the version | foundryvtt.com/releases/ |
 
 Foundry's own checks are partial, and its source says so in `FIXME` comments:

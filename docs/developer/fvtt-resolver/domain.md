@@ -1,6 +1,6 @@
 # Domain model
 
-This page describes what the resolver reasons about. The names here become the types of the API (see {doc}`api`).
+This page describes what the resolver reasons about. The names here become the types of the API (see [](api.md)).
 
 ## Overview
 
@@ -34,12 +34,13 @@ Core
 : Foundry VTT itself. The resolver treats it as one more package, `core`, whose releases are Foundry's builds (`13.346`, `14.350`). Compatibility with Foundry VTT then becomes an ordinary dependency on `core`, and the solver needs no special case for it. Each core release also carries its **channel** (stable, testing, development, prototype) and its **generation** (`14` for `14.350`).
 
 World
-: A world is where a system and modules come together: one system, any number of active modules. Worlds are packages too, and can be depended on (`type: world`), but pdt does not install them. The first version leaves worlds as dependencies out of scope (see {doc}`questions`). The idea of a world is still central, because it is the unit that has to be valid (see [Setups](#setups)).
+: A world is where a system and modules come together: one system, any number of active modules. Worlds are packages too, and can be depended on (`type: world`), but pdt does not install them. The first version leaves worlds as dependencies out of scope (see [](questions.md)). The idea of a world is still central, because it is the unit that has to be valid (see [Setups](#setups)).
 
 ## Versions
 
 There are two kinds of version, and they compare differently.
 
+(core-versions)=
 ### Core versions
 
 A core version is `<generation>.<build>`: `14.350` is build 350 of generation 14. A compatibility bound may name a whole generation (`"14"`) or one build (`"14.350"`). Old manifests may give a number (`10`) instead of a string.
@@ -70,6 +71,7 @@ So `maximum: "13"` admits every build of generation 13. A naive version comparis
 
 These bounds apply only to core. Bounds on other packages compare differently (see [Ranges](#ranges)).
 
+(package-versions)=
 ### Package versions
 
 A package's `version` is free-form: the manifest schema allows a string or a number. Its examples include `"1.0.0"`, `"0.5.0-beta"`, `"9.361"`, `"2023-04-08"` and `"20220312"`. Most packages use something like SemVer, but not all, and not strictly.
@@ -92,6 +94,7 @@ These rules have consequences that SemVer does not share:
 
 The first row is why the `prereleases` policy excludes pre-releases by default: under Foundry's order, a beta would otherwise win over its own release.
 
+(one-version-written-two-ways)=
 ### One version written two ways
 
 Some packages write their version with a leading `v`. socketlib's manifest says `v1.1.4`, which is what Foundry reports as installed, while Foundry's package listing and the release's tag give `1.1.4`. To Foundry these are different text, and `v1.1.4` even counts as newer than `2.0.0`, since `v` sorts after any digit.
@@ -122,6 +125,7 @@ Core versions use the `foundry` order too. Their parts are all numbers, where it
 
 The solver works only with ranges, so it does not care which order a package uses.
 
+(ranges)=
 ## Ranges
 
 A **range** is a set of versions of one package. The manifest's `minimum` and `maximum` give a closed interval. The solver also needs unions and complements: "anything but 2.x" from a conflict, or "1.x or 3.x" after learning. So a range is a **union of intervals**, each with inclusive or exclusive bounds. Over a known, finite list of releases, a range can also be read as the set of releases it admits, which is what the solver finally works with.
@@ -132,7 +136,7 @@ The bounds in a **relationship** (a `requires` or `systems` entry's `compatibili
 - `maximum: "4"` on dnd5e admits `4` but not `4.0.1` or `4.1.0`;
 - a relationship's `verified` is not read at all.
 
-The resolver follows Foundry by default. The `relationshipBounds` policy can read a short bound as a prefix instead (see {doc}`questions`, decision 10).
+The resolver follows Foundry by default. The `relationshipBounds` policy can read a short bound as a prefix instead (see [](questions.md), decision 10).
 
 ## Constraints
 
@@ -177,6 +181,7 @@ A world's `requires`, and its system's, apply to the world as a whole: when a wo
 - **`systems`:** Foundry offers a module only in worlds of a listed system. A system outside an entry's range gives `UNVERIFIED_SYSTEM`, which is still usable.
 :::
 
+(normalising-manifests)=
 ### Normalising manifests
 
 Real manifests are untidy:
@@ -204,11 +209,12 @@ Overrides
 : Corrections to what authors declared, each with a reason: "other-module 3.2.0 is broken on core 14 whatever its manifest says" (an extra exclusion), or "ignore the `maximum` of old-module 1.4.0; it works on 14" (a relaxed bound). They become constraints with project provenance, so every explanation that leans on one says so.
 
 Pins
-: Fixed versions: "use dnd5e 5.1.0". A pin is a requirement on a single version, and is also how a lockfile is replayed (see {doc}`resolution`).
+: Fixed versions: "use dnd5e 5.1.0". A pin is a requirement on a single version, and is also how a lockfile is replayed (see [](resolution.md)).
 
 Core limits
 : The core builds the caller can actually run, each excluded build with a reason. pdt runs Foundry in a felddy/foundryvtt container, and not every build has an image: 14.362 has release notes but no image. So pdt limits core to the builds with an image, and an explanation can say "core 14.362 is excluded: there is no felddy/foundryvtt image for it". The resolver knows nothing of Docker; the limit is a list and a reason.
 
+(overrides-and-core-limits-as-built)=
 ### Overrides and core limits as built
 
 `resolve` and `check` take `declarations: { overrides, coreLimits, installed }`. A reason is shown as the caller wrote it, so pdt passes it already translated.
@@ -250,8 +256,9 @@ Policy is the caller's choice of rules where reasonable tools could differ. Each
 | `listingCompatibility` | **prefer**: a version's `minimum` and `verified` from Foundry's listing win over its manifest's | `ignore` |
 | `versionManifest` | **any**: a release may be chosen without a manifest URL for its version alone | `require`: a release found, loaded or not loadable, with no `versionManifest` is unusable unless it is in `declarations.installed` |
 
-The last four were added after the first review. Their defaults were decided in the second (decisions 9, 10, 11 and 13 in {doc}`questions`).
+The last four were added after the first review. Their defaults were decided in the second (decisions 9, 10, 11 and 13 in [](questions.md)).
 
+(setups)=
 ## Setups
 
 A **setup** is what the resolver produces and checks: one core release, one system release and a set of module releases, as one world would use them. A setup is **valid** when every constraint of every release in it holds. The resolver gives each release in a setup a **verdict**, in Foundry VTT's own terms, so that a user sees the same reason in pdt as in Foundry's setup screen.
@@ -273,7 +280,7 @@ Verdicts are Foundry's `CONST.PACKAGE_AVAILABILITY_CODES` (as in 14.368). Foundr
 | 10 | `REQUIRES_CORE_UPGRADE_UNKNOWN` | no | Below `minimum`; no known core meets it |
 | 11 | `REQUIRES_DEPENDENCY_UPDATE` | no | A required module does not suit this core |
 
-Where the resolver is stricter than Foundry, a verdict carries a second, resolver-only finding. Examples: a conflict, or a dependency's dependency that does not fit. See {doc}`questions`, decision 12.
+Where the resolver is stricter than Foundry, a verdict carries a second, resolver-only finding. Examples: a conflict, or a dependency's dependency that does not fit. See [](questions.md), decision 12.
 
 `check` gives each release in a setup both parts:
 - **Foundry's code,** found by Foundry's rules in Foundry's order:
@@ -295,4 +302,4 @@ Two details differ from Foundry:
 
 ## The universe
 
-The **universe** is every release the resolver may choose from: for each package involved, its known releases, and the known core releases. It is plain data, assembled beforehand from the sources (see {doc}`sources`), and the solver never looks beyond it. That makes a resolution reproducible: the same universe, requirements, declarations and policy always give the same answer. A universe can be saved with its result, which makes a lockfile or a bug report replayable offline.
+The **universe** is every release the resolver may choose from: for each package involved, its known releases, and the known core releases. It is plain data, assembled beforehand from the sources (see [](sources.md)), and the solver never looks beyond it. That makes a resolution reproducible: the same universe, requirements, declarations and policy always give the same answer. A universe can be saved with its result, which makes a lockfile or a bug report replayable offline.
