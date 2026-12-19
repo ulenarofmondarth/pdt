@@ -33,7 +33,7 @@ Runs on every push to `main`:
 
 1. **CI**: the whole of Dev CI.
 2. **Semantic release** (`pnpm release`): runs semantic-release in each package's directory in turn, with the package's `release.config.js`. Each is built by `packageRelease()` in `release.base.js` at the root, so every package is released the same way. For each package it:
-   1. works out the next version from the commits since the package's last tag that change files in the package (semantic-release-monorepo filters them), where `fix` gives a patch, `feat` a minor, and `BREAKING CHANGE:` or `!` a major release, and stops if none warrants a release;
+   1. works out the next version from the commits since the package's last tag that change files in the package (semantic-release-monorepo filters them), where `fix`, `perf` and a runtime dependency's bump, `build(deps)`, give a patch, `feat` a minor, and `BREAKING CHANGE:` or `!` a major release, and stops if none warrants a release (a development tool's bump, `build(deps-dev)`, releases nothing);
    2. writes the release notes and the package's `CHANGELOG.md`;
    3. sets the version in the package's `package.json` (with `pnpm pkg set`), then builds what the release ships;
    4. commits `chore(release): <tag> [skip ci]` to `main` and tags it `<package name>-v<version>`, such as `@mondarth/pdt-v0.3.0`;
