@@ -1,3 +1,10 @@
+## [@mondarth/pdt-v0.4.3](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/pdt-v0.4.2...@mondarth/pdt-v0.4.3) (2026-12-19)
+
+### Build System
+
+* **deps-dev:** bump fast-check from 4.10.2 to 4.11.0 ([f42f166](https://github.com/ulenarofmondarth/pdt/commit/f42f166d1c3633e4b8be1c862663f8bf4c70901d))
+* **deps:** bump @inquirer/prompts from 8.8.1 to 10.0.0 ([815279c](https://github.com/ulenarofmondarth/pdt/commit/815279cdbb2052f93a95c80a1a13a3897df49e5a))
+
 ## [@mondarth/pdt-v0.4.2](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/pdt-v0.4.1...@mondarth/pdt-v0.4.2) (2026-12-05)
 
 ### Bug Fixes
