@@ -14,7 +14,7 @@ This project uses:
 
 The main tool for configuring the project is {program}`pnpm` (which you should have installed when setting up).
 
-Documentation (this documentation), is written in Markdown ([MyST](https://myst-parser.readthedocs.io)), processed using [Sphinx](https://www.sphinx-doc.org).
+Documentation (this documentation, and the user guide), is written in [MyST Markdown](https://mystmd.org) and built with mystmd (see {ref}`building-the-docs`).
 
 ## Basic Development Cycle
 
