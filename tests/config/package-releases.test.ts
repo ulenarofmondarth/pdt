@@ -81,8 +81,9 @@ describe('the releases', () => {
     expect(workflow.jobs.release?.steps?.map(step => step.run)).toContain('pnpm release');
   });
 
-  it("publish the documentation from pdt's release tag", () => {
-    const ref = workflow.jobs.pages?.steps?.find(step => step.with?.ref !== undefined)?.with?.ref;
-    expect(ref).toBe('${{ needs.release.outputs.pdt-tag || github.sha }}');
+  it("publish the user guide from pdt's release tag, to docs.mondarth.com", () => {
+    const job = workflow.jobs['cli-docs'] as { uses?: string; with?: Record<string, string> } | undefined;
+    expect(job?.uses).toBe('./.github/workflows/docs-pdt-cli.yml');
+    expect(job?.with?.ref).toBe('${{ needs.release.outputs.pdt-tag }}');
   });
 });
