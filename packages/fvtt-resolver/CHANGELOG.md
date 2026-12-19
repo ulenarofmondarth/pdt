@@ -1,3 +1,10 @@
+## [@mondarth/fvtt-resolver-v0.11.8](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.7...@mondarth/fvtt-resolver-v0.11.8) (2026-12-19)
+
+### Build System
+
+* **deps-dev:** bump fast-check from 4.10.2 to 4.11.0 ([f42f166](https://github.com/ulenarofmondarth/pdt/commit/f42f166d1c3633e4b8be1c862663f8bf4c70901d))
+* **deps:** move the resolver onto catalogue contract 0.9 ([76b73c0](https://github.com/ulenarofmondarth/pdt/commit/76b73c0b44481bfa06ffda8d6c88b50f17edd25d)), closes [Mondarth/EMMA#277](https://github.com/Mondarth/EMMA/issues/277)
+
 ## [@mondarth/fvtt-resolver-v0.11.7](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.6...@mondarth/fvtt-resolver-v0.11.7) (2026-12-05)
 
 ### Bug Fixes
