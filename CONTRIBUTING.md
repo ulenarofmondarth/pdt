@@ -24,7 +24,7 @@ pnpm dev:link       # the global pdt command now runs this working copy's packag
 pnpm build:watch    # optional, in another terminal: rebuild on every change
 ```
 
-`pnpm dev:unlink` removes the link. See [Running your development version](https://ulenarofmondarth.github.io/pdt/developer/development-workflow.html#running-development-version) for the details and caveats.
+`pnpm dev:unlink` removes the link. See [Running your development version](https://ulenarofmondarth.github.io/pdt/developer/development-workflow/#running-development-version) for the details and caveats.
 
 ## Workflow
 
@@ -40,16 +40,16 @@ Keep pull requests small and focused, and update the documentation alongside the
 
 ## Checks
 
-| Command              | What it checks                                                         |
-| -------------------- | ---------------------------------------------------------------------- |
-| `pnpm typecheck`     | Types, with TypeScript 7 (`pnpm typecheck:fallback` uses TypeScript 6) |
-| `pnpm lint`          | ESLint; warnings fail                                                  |
-| `pnpm format:check`  | Formatting (`pnpm format` fixes it)                                    |
-| `pnpm test`          | The repository's tooling, then each package's unit tests               |
-| `pnpm test:coverage` | Unit tests with coverage; fails below the configured thresholds        |
-| `pnpm build`         | The bundle builds                                                      |
-| `pnpm test:cli`      | The built CLI, run as a user would (after `pnpm build`)                |
-| `pnpm build:docs`    | The documentation builds with no warnings                              |
+| Command                                            | What it checks                                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `pnpm typecheck`                                   | Types, with TypeScript 7 (`pnpm typecheck:fallback` uses TypeScript 6) |
+| `pnpm lint`                                        | ESLint; warnings fail                                                  |
+| `pnpm format:check`                                | Formatting (`pnpm format` fixes it)                                    |
+| `pnpm test`                                        | The repository's tooling, then each package's unit tests               |
+| `pnpm test:coverage`                               | Unit tests with coverage; fails below the configured thresholds        |
+| `pnpm build`                                       | The bundle builds                                                      |
+| `pnpm test:cli`                                    | The built CLI, run as a user would (after `pnpm build`)                |
+| `pnpm docs:cli:build`, `pnpm docs:developer:build` | The user and developer guides build with no warnings                   |
 
 CI runs all of these on every pull request, and also checks the commit messages.
 

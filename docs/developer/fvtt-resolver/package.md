@@ -1,6 +1,6 @@
 # The package
 
-How `@mondarth/fvtt-resolver` is built, tested and released. The design of what it does starts at {doc}`index`.
+How `@mondarth/fvtt-resolver` is built, tested and released. The design of what it does starts at [](index.md).
 
 ## Shape of the package
 

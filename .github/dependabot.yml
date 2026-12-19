@@ -30,24 +30,6 @@ updates:
       release:
         patterns: ['semantic-release', '@semantic-release/*', 'conventional-changelog-*']
 
-  # Python requirements of the documentation build.
-  - package-ecosystem: pip
-    directory: /docs
-    target-branch: dev
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build(docs)
-
-  # Base image of the documentation build.
-  - package-ecosystem: docker
-    directory: /docs
-    target-branch: dev
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build(docs)
-
   - package-ecosystem: github-actions
     directories: ['/', '/.github/actions/*']
     target-branch: dev

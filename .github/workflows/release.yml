@@ -144,31 +144,15 @@ jobs:
           GIT_COMMITTER_NAME: ${{ steps.identity.outputs.name }}
           GIT_COMMITTER_EMAIL: ${{ steps.identity.outputs.email }}
 
-  pages:
-    name: Publish to GitHub Pages
+  # The user guide, to docs.mondarth.com, as the release's version (docs-pdt-cli.yml). The developer guide publishes
+  # itself to GitHub Pages when a push to main changes it (docs-pdt-developer.yml).
+  cli-docs:
+    name: Publish the user guide
     needs: release
-    runs-on: ubuntu-latest
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.pdt-tag != '' }}
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.release.outputs.pdt-tag || github.sha }}
-      # Built here rather than by docs.yml, so the documentation carries the release's version.
-      - uses: ./.github/actions/build-docs
-      - uses: actions/configure-pages@v6
-      # One artifact per attempt: a re-run of this job otherwise finds two named github-pages.
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          name: github-pages-${{ github.run_attempt }}
-          path: docs/_build/html
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
+    uses: ./.github/workflows/docs-pdt-cli.yml
+    with:
+      ref: ${{ needs.release.outputs.pdt-tag }}
+    secrets: inherit

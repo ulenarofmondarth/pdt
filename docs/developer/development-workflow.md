@@ -14,7 +14,7 @@ This project uses:
 
 The main tool for configuring the project is {program}`pnpm` (which you should have installed when setting up).
 
-Documentation (this documentation), is written in Markdown ([MyST](https://myst-parser.readthedocs.io)), processed using [Sphinx](https://www.sphinx-doc.org).
+Documentation (this documentation, and the user guide), is written in [MyST Markdown](https://mystmd.org) and built with mystmd (see {ref}`building-the-docs`).
 
 ## Basic Development Cycle
 
@@ -55,7 +55,7 @@ flowchart LR
    click id1 href "contributing.html#contributing-to-pdt"
 ```
 
-Use of Test Driven Development (TDD) is encouraged. So, first write a test to specify the change you are going to make. Tests live in `tests/unit/`, in a `.test.ts` file at the path that mirrors the source file (see {doc}`testing`). For a bug, first add a test that reproduces it.
+Use of Test Driven Development (TDD) is encouraged. So, first write a test to specify the change you are going to make. Tests live in `tests/unit/`, in a `.test.ts` file at the path that mirrors the source file (see [](testing.md)). For a bug, first add a test that reproduces it.
 
 :::{tip}
 Commit to your branch frequently ({command}`git add <your code>` and {command}`git commit -m 'My awesome edits'`). This provides a nice way to keep track of changes but more importantly gives you plenty of 'checkpoints' to roll-back to if you discover a problem with your current direction.

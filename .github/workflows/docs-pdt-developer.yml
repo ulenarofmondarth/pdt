@@ -1,0 +1,130 @@
+# Written by @mondarth/create-docs for the documentation set pdt/developer. To
+# bring it up to date, run `pnpm exec create-docs --dir docs`: a change made here by hand is kept, and
+# shown, unless it is given --force.
+#
+# pdt developer guide, published to this repository's GitHub Pages: its current documentation, not versioned.
+# Published when a push to main changes it, or the package it documents (packages/pdt/package.json), or by hand
+# (Actions > Docs: pdt developer guide > Run workflow). Pull requests that change the set build it.
+#
+# Settings > Pages > Source must be GitHub Actions, and the github-pages environment must allow main
+# (`pnpm docs:developer:check` checks both).
+name: 'Docs: pdt developer guide'
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs-pdt-developer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'packages/pdt/package.json'
+      - '.github/workflows/docs-pdt-developer.yml'
+  workflow_call:
+    inputs:
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is for)
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: The branch, tag or commit to build (blank, the one this run is started on)
+        required: false
+
+permissions:
+  contents: read
+
+# One deployment at a time; the newest waits for the one before it, rather than cancelling it.
+concurrency:
+  group: docs-pdt-developer-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 'Build pdt developer guide'
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:developer:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the documentation
+        run: DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+
+  publish:
+    name: 'Publish pdt developer guide'
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      # To see the uploaded artifact listed before deploying it (below).
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install the dependencies, create-docs with them
+        run: pnpm install --frozen-lockfile
+      - name: Prepare the documentation
+        run: pnpm run --if-present docs:developer:prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build the documentation
+        run: |
+          version="$(node -p "require('./packages/pdt/package.json').version")"
+          DOCS_VERSION="${version}" DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html
+      - uses: actions/configure-pages@v6
+      # A re-run deploys an artifact of its own: GitHub Pages names a deployment after its commit.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: docs/_build/html
+      # GitHub lists a new artifact a moment after its upload, and deploy-pages looks once, so this waits for it.
+      - name: Wait for the artifact to be listed
+        run: |
+          for _ in $(seq 24); do
+            gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${ARTIFACT}" \
+              --jq '.total_count' | grep -qv '^0$' && exit 0
+            sleep 5
+          done
+          echo "::warning::${ARTIFACT} was not listed within two minutes; deploying all the same"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-${{ github.run_attempt }}
+      - name: Deploy
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # GitHub Pages' own deployment can fail for a moment ("Deployment failed, try again later"): once more.
+      - name: Wait before deploying again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy again
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

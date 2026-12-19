@@ -23,12 +23,15 @@ interface Workflow {
 }
 
 const workflow = parse(readFileSync('.github/workflows/release.yml', 'utf8')) as Workflow;
+// The developer guide's workflow, which create-docs writes, deploys it to GitHub Pages.
+const developerDocs = parse(readFileSync('.github/workflows/docs-pdt-developer.yml', 'utf8')) as Workflow;
 
-/** The `with` inputs of the pages job's step that uses the given action. */
-function inputsOf(action: string): Record<string, string> {
-  const step = workflow.jobs.pages?.steps?.find(candidate => candidate.uses?.startsWith(`${action}@`));
-  if (step === undefined) throw new Error(`the pages job does not use ${action}`);
-  return step.with ?? {};
+/** The `with` inputs of the developer guide's steps that use the given action. */
+function inputsOf(action: string): Record<string, string>[] {
+  const steps = Object.values(developerDocs.jobs).flatMap(job => job.steps ?? []);
+  const using = steps.filter(candidate => candidate.uses?.startsWith(`${action}@`));
+  if (using.length === 0) throw new Error(`the developer guide's workflow does not use ${action}`);
+  return using.map(step => step.with ?? {});
 }
 
 describe('release workflow', () => {
@@ -39,11 +42,13 @@ describe('release workflow', () => {
   it('runs only on main, whichever way it is started', () => {
     expect(workflow.jobs.ci?.if).toBe("github.ref == 'refs/heads/main'");
   });
+});
 
+describe("the developer guide's deployment to GitHub Pages", () => {
   it('gives each attempt its own Pages artifact', () => {
-    const uploaded = inputsOf('actions/upload-pages-artifact').name;
+    const [uploaded] = inputsOf('actions/upload-pages-artifact').map(inputs => inputs.name);
     expect(uploaded).toContain('${{ github.run_attempt }}');
-    expect(inputsOf('actions/deploy-pages').artifact_name).toBe(uploaded);
+    for (const deploy of inputsOf('actions/deploy-pages')) expect(deploy.artifact_name).toBe(uploaded);
   });
 });
 
@@ -68,28 +73,5 @@ describe('bringing dev up to date', () => {
   it('opens it from a merge commit, which is not marked to skip CI', () => {
     expect(run).toContain('git merge --no-ff');
     expect(run).toContain('git push origin "HEAD:refs/heads/${branch}"');
-  });
-});
-
-describe('docs workflow', () => {
-  /*
-   * With release.yml startable by hand, CodeQL reports cache poisoning (actions/cache-poisoning)
-   * when docs.yml checks out a ref passed in as an input and then writes caches. The release
-   * builds its documentation in the Pages job instead, so docs.yml takes no ref.
-   */
-  const docs = parse(readFileSync('.github/workflows/docs.yml', 'utf8')) as Workflow;
-
-  it('takes no ref to check out', () => {
-    expect(docs.on.workflow_call ?? {}).not.toHaveProperty('inputs.ref');
-  });
-
-  it('is not called by the release workflow', () => {
-    const uses = Object.values(workflow.jobs).map(job => (job as { uses?: string }).uses);
-    expect(uses).not.toContain('./.github/workflows/docs.yml');
-  });
-
-  it('shares its build steps with the Pages job', () => {
-    expect(docs.jobs.build?.steps?.map(step => step.uses)).toContain('./.github/actions/build-docs');
-    expect(workflow.jobs.pages?.steps?.map(step => step.uses)).toContain('./.github/actions/build-docs');
   });
 });

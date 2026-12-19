@@ -82,4 +82,4 @@ await createWhereCommand(ctx).handler({ _: ['where'], $0: 'pdt' });
 expect(ctx.out).toHaveBeenCalledExactlyOnceWith('/some/project/.pdt');
 ```
 
-To check arguments, parse a command line against the command's builder, with a handler that captures what was parsed (see `tests/unit/cli/cmds/init.test.ts`). Behaviour a user relies on also gets a test of the built command line, in `tests/cli` (see {doc}`testing`).
+To check arguments, parse a command line against the command's builder, with a handler that captures what was parsed (see `tests/unit/cli/cmds/init.test.ts`). Behaviour a user relies on also gets a test of the built command line, in `tests/cli` (see [](testing.md)).

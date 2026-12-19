@@ -11,7 +11,7 @@ The repository is a [pnpm workspace](https://pnpm.io/workspaces). Each package l
 | Directory | What it holds |
 | --- | --- |
 | `packages/pdt` | The {program}`pdt` command line tool (`@mondarth/pdt`): its source, tests, test data, messages and build configuration |
-| `packages/fvtt-resolver` | `@mondarth/fvtt-resolver`, the library that works out which versions of Foundry VTT, systems and modules go together, published to npm on its own (see {doc}`fvtt-resolver/index`) |
+| `packages/fvtt-resolver` | `@mondarth/fvtt-resolver`, the library that works out which versions of Foundry VTT, systems and modules go together, published to npm on its own (see [](fvtt-resolver/index.md)) |
 | the root | What the whole repository shares: the workspace (`package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`), the TypeScript, ESLint, Prettier and Vitest settings, the git hooks, commitlint and semantic-release, the workflows, these docs, and `tests/`, which checks that tooling |
 
 Paths in the developer documentation about {program}`pdt`'s code, such as `src/main.ts` or `tests/unit/`, are relative to `packages/pdt`.
@@ -60,7 +60,7 @@ In `tsconfig.json` the entry `"paths"` (see [Paths](https://www.typescriptlang.o
 
 Paths defined in `tsconfig.json` are used by the typescript transpiler (and consequently any language server).
 
-These `paths` are also used during testing (see {doc}`testing`)
+These `paths` are also used during testing (see [](testing.md))
 
 The paths are repeated in `vite.config.ts` for use during the build.
 
@@ -74,15 +74,20 @@ The paths are repeated in `vite.config.ts` for use during the build.
 
 ## Documentation
 
-The documentation lives in `docs/`. It is written in Markdown ([MyST](https://myst-parser.readthedocs.io)) and built with [Sphinx](https://www.sphinx-doc.org) using the [furo](https://pradyunsg.me/furo/) theme.
+The documentation is two sets, each set up by `@mondarth/create-docs` ([Mondarth/docs](https://github.com/Mondarth/docs)):
 
-All of the Python tooling runs inside a Docker image built from `docs/Dockerfile`; nothing Python is installed on your machine or added to the Node project. Docker is the only requirement.
+| Set | Folder | Published |
+| --- | --- | --- |
+| `pdt/cli`, the user guide | `packages/pdt/docs/` | to [docs.mondarth.com](https://docs.mondarth.com/pdt/cli/latest/), at each release of pdt, a guide for each version |
+| `pdt/developer`, this guide | `docs/` | to GitHub Pages, at each push to `main` that changes it |
+
+Both are written in [MyST Markdown](https://mystmd.org) and built with mystmd, in Mondarth's toolchain image (`ghcr.io/mondarth/myst`), with its site template, renderer and plugins. Docker is the only requirement: nothing of it is installed on your machine or added to the Node project.
 
 | Command | What it does |
 | --- | --- |
-| {command}`pnpm build:docs` | Builds the HTML into `docs/_build/html`. The image is built on first use. |
-| {command}`pnpm devserve:docs` | Serves a live preview on <http://localhost:8088> that rebuilds on every change. Stop it with {kbd}`Ctrl+C`. |
+| {command}`pnpm docs:cli:build`, {command}`pnpm docs:developer:build` | Builds a set's HTML into its `_build/html`. |
+| {command}`pnpm docs:cli:dev`, {command}`pnpm docs:developer:dev` | Serves a live preview on <http://localhost:8000> that reloads on every change. Stop it with {kbd}`Ctrl+C`. |
 
-{command}`pnpm build:docs` treats every Sphinx warning as an error, so a broken cross-reference fails the build locally and in CI. `todo` notes are the exception: they are shown in the pages and listed on the front page, but do not fail the build. The live preview does not stop on warnings.
+A build fails on anything mystmd warns of, or that Mondarth's renderer cannot render, so a broken cross-reference fails it locally and in CI. A set's `myst.yml` lists its pages (`project.toc`): a page left out is not built. Its substitutions, such as {{pdt}}, are in its manifest, `mondarth-docs.json`. The two sets link to each other by their published addresses, and each keeps its own copy of the glossary.
 
-The Python requirements are pinned in `docs/requirements.txt`. Keep that list minimal: add a Sphinx extension only when a page needs it. Dependabot proposes updates to the requirements and to the base image. After changing either file, rebuild the image with {command}`docker compose -f docs/compose.yaml build`.
+The toolchain image is used at its major version: {command}`docker compose -f <folder>/compose.yaml pull` fetches its newest. {command}`pnpm exec create-docs --dir <folder>` brings a set's generated files (its compose file, workflow and scripts) up to date.
