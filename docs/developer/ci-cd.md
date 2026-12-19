@@ -2,7 +2,7 @@
 
 # CI/CD
 
-Workflows live in `.github/workflows`. The shared set-up steps (pnpm, Node.js, dependencies) are in the composite action `.github/actions/setup`, and the documentation build is in `.github/actions/build-docs`.
+Workflows live in `.github/workflows`. The shared set-up steps (pnpm, Node.js, dependencies) are in the composite action `.github/actions/setup`.
 
 (ci-workflow)=
 
@@ -17,14 +17,13 @@ Runs on every push to `dev`, on every pull request to `dev` or `main`, and as th
 | Lint            | ESLint (warnings fail) and Prettier                                                                                                    |
 | Unit tests      | the coverage gate; writes a coverage summary to the job page, uploads coverage to Codecov and keeps the HTML report as an artifact |
 | Build           | builds the bundle and runs the CLI tests against it (`pnpm test:cli`); keeps `dist` as an artifact                                     |
-| Docs            | calls the Docs workflow                                                                                                                |
 | CI passed       | succeeds only if all of the above passed; use it as the required status check                                                          |
 
 Superseded runs of the same pull request are cancelled.
 
-## Docs (`docs.yml`)
+## Docs (`docs-pdt-cli.yml`, `docs-pdt-developer.yml`)
 
-Builds the Sphinx image (cached) and the site, and keeps the HTML as an artifact. Any Sphinx warning fails the build. Called by Dev CI; can also be started by hand. The build steps live in the `build-docs` composite action, which the release workflow's Pages job also uses to build the documentation from the release tag.
+Each documentation set has its own workflow, written by `@mondarth/create-docs` (see {ref}`building-the-docs`). Each builds its set on every pull request that changes it. The user guide's publishes it to docs.mondarth.com when the release workflow calls it with pdt's release tag, with the secret `MONDARTH_DOCS_KEY_PDT_CLI`; the developer guide's publishes it to GitHub Pages on each push to `main` that changes it. Both can be started by hand (**Actions**, the set's workflow, **Run workflow**): the user guide's for any versions, to correct a version's guide after its release; the developer guide's to publish it again, as when a Pages deployment fails.
 
 (release-workflow)=
 
@@ -41,15 +40,15 @@ Runs on every push to `main`:
    5. publishes the package to npm, if it is published (see below);
    6. creates the GitHub release.
 
-   pdt is not published to npm. Its release builds the documentation, which shows the version from `packages/pdt/package.json`, and attaches it to the GitHub release as a zip.
+   pdt is not published to npm. Its release builds the user guide, as the release's version, and attaches it to the GitHub release as a zip.
 3. **Bring dev up to date**, if anything was released: fast-forwards `dev` to the release commits. If it cannot, it merges the release into a branch of `dev`, `release/sync-<commit>`, and opens a pull request from that branch, never from `main`: the repository deletes a merged pull request's branch, and the release App may delete `main`.
-4. **Pages**: builds the documentation for pdt's released tag (or for `main`, if nothing was released) and deploys it to GitHub Pages. Publishing uses GitHub's own Pages actions; there is no `gh-pages` branch.
+4. **Publish the user guide**, if pdt was released: calls the user guide's workflow with pdt's release tag, which publishes it to docs.mondarth.com as that version.
 
-It can also be started by hand from the Actions tab (**Release** > **Run workflow**, on `main`; other branches are skipped). That releases only if there are releasable commits, and otherwise just publishes the documentation again. Use it when a Pages deployment fails or stalls: Pages names a deployment after its commit, so once the deployment for a commit has been cancelled, re-running that job cannot replace it, but a manual run deploys the current head of `main`.
+It can also be started by hand from the Actions tab (**Release** > **Run workflow**, on `main`; other branches are skipped). That releases only if there are releasable commits.
 
 The jobs that push to the protected branches authenticate as the release App (see {ref}`release-app`).
 
-semantic-release runs in the package's directory, and `@semantic-release/git` commits only the files under it that changed, so everything a release changes must live in the package. That is why each package keeps its own `CHANGELOG.md`, and why the documentation reads pdt's version rather than having it written into `docs/conf.py`.
+semantic-release runs in the package's directory, and `@semantic-release/git` commits only the files under it that changed, so everything a release changes must live in the package. That is why each package keeps its own `CHANGELOG.md`, and why the user guide is given pdt's version as it is built (`DOCS_VERSION`) rather than having it written into a file.
 
 (npm-publishing)=
 
@@ -69,7 +68,7 @@ To publish another package, give it `publishConfig.access: "public"`, a `reposit
 
 - **CodeQL** (`codeql.yml`): code scanning of the TypeScript and of the workflows themselves, on pushes, pull requests and weekly.
 - **Dependency review** (`dependency-review.yml`): fails pull requests that add dependencies with known vulnerabilities.
-- **Dependabot** (`.github/dependabot.yml`): weekly grouped updates for npm, the documentation's Python requirements and base image, and the GitHub Actions, raised against `dev`. Major updates of `@types/node`, which follows the Node.js baseline, are ignored; the baseline moves by hand.
+- **Dependabot** (`.github/dependabot.yml`): weekly grouped updates for npm and the GitHub Actions, raised against `dev`. Major updates of `@types/node`, which follows the Node.js baseline, are ignored; the baseline moves by hand.
 - **Third-party actions** are pinned to a full commit SHA with the release in a comment (`uses: docker/build-push-action@<sha> # v7.4.0`), because a tag can be moved by whoever controls the action's repository. Dependabot updates the SHA and the comment together. GitHub's own `actions/*` and `github/*` actions use version tags. `tests/config/action-pins.test.ts` enforces this; to add an action, look up the commit of the release (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`).
 
 ## Configuration tests
