@@ -28,7 +28,7 @@
     "pdt": "./dist/index.js"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "build": "vite build",
@@ -49,17 +49,17 @@
   "devDependencies": {
     "@inlang/paraglide-js": "3.2.2",
     "@types/dockerode": "^4.0.2",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "@types/yargs": "^17.0.35",
     "@types/yauzl": "^3.4.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "fast-check": "^4.11.0",
-    "rimraf": "^6.1.4",
+    "fast-check": "^5.0.1",
+    "rimraf": "^6.1.5",
     "rollup-plugin-node-externals": "^9.0.3",
     "tsconfig-paths": "^4.2.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript7": "npm:typescript@^7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.4",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   },
@@ -71,7 +71,7 @@
     "classic-level": "^3.0.0",
     "dockerode": "^5.0.1",
     "fast-glob": "^3.3.3",
-    "figlet": "^1.12.0",
+    "figlet": "^1.13.0",
     "find-up": "^8.0.0",
     "winston": "^3.19.0",
     "yaml": "^2.9.1",

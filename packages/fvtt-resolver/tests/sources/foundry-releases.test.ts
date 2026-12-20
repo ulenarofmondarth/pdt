@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { FOUNDRY_RELEASE_NOTES, foundryCoreReleases, readReleaseNotes } from '../../src/sources/foundry-releases.js';
 import { httpClient } from '../../src/sources/http.js';
