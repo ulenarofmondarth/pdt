@@ -19,7 +19,7 @@ On your host machine install:
    Nodejs can be obtained, along with installation instructions and documentation, from <https://nodejs.org/en/download/>.
 
    :::{note}
-   PDT needs NodeJS 24 or later
+   PDT needs Node.js 26 or later. Mondarth generally stays on the latest LTS release of Node.js, where practicable, its published packages included. The version a repository runs is in its `.nvmrc`, which CI reads and which a version manager such as fnm or nvm picks up.
    :::
 
 Nodejs will also install {program}`npm` the Node package manager, which we use next to set up the development environment. However, the alternative package manager [pnpm](https://pnpm.io) is more efficient, so this project uses {program}`pnpm`. To install {program}`pnpm` refer to [pnpm installation](https://pnpm.io/installation).
