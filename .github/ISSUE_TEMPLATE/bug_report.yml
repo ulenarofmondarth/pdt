@@ -30,7 +30,7 @@ body:
     id: system
     attributes:
       label: Operating system and Node.js version
-      description: For example "Ubuntu 24.04, Node.js 24.15.0" (`node --version`).
+      description: For example "Ubuntu 24.04, Node.js 26.15.1" (`node --version`).
   - type: textarea
     id: logs
     attributes:

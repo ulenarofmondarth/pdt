@@ -28,7 +28,7 @@
     "pdt": "./dist/index.js"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "build": "vite build",
@@ -49,7 +49,7 @@
   "devDependencies": {
     "@inlang/paraglide-js": "3.2.2",
     "@types/dockerode": "^4.0.2",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "@types/yargs": "^17.0.35",
     "@types/yauzl": "^3.4.0",
     "@vitest/coverage-v8": "^5.1.2",
