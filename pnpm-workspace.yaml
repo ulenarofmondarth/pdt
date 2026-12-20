@@ -9,4 +9,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@mondarth/create-fvtt-module@0.3.0'
   - '@mondarth/fvtt-package-catalogue-contract@0.3.0 || 0.4.0'
-  - '@mondarth/create-docs@1.0.1'
+  - '@mondarth/create-docs@1.0.1 || 1.1.0'

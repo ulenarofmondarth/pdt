@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "layout": {
     "name": "developer",
     "tagPrefix": "",
@@ -9,7 +9,7 @@
   "files": {
     "docs/.gitignore": "4b96aa64e00f7d4007635d3677776fff42a9bedf77ef8bc086ded2225c6d00ba",
     "docs/compose.yaml": "aeb14bfddedeaeb23531107c4e9f8e2861a1890891542cf9bf9b2d25e005cb9d",
-    ".github/workflows/docs-pdt-developer.yml": "951afefc067b61c155015ddf526acd383b1ced91568c605f31c6d6854b66d5f9"
+    ".github/workflows/docs-pdt-developer.yml": "883c1d2574a7c4d07a9cd42acddd7b4b7327d7d2759305b92f3c0acffa922ecb"
   },
   "scripts": {
     "docs:developer:build": "pnpm run --if-present docs:developer:prepare && DOCS_UID=$(id -u) DOCS_GID=$(id -g) docker compose -f docs/compose.yaml run --rm --no-deps -T docs mondarth-docs html",
