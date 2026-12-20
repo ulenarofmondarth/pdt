@@ -1,3 +1,11 @@
+## [@mondarth/fvtt-resolver-v0.11.9](https://github.com/ulenarofmondarth/pdt/compare/%40mondarth%2Ffvtt-resolver-v0.11.8...%40mondarth%2Ffvtt-resolver-v0.11.9) (2026-12-20)
+
+### Build System
+
+* **deps-dev:** bump rimraf from 6.1.4 to 6.1.5 ([45f6148](https://github.com/ulenarofmondarth/pdt/commit/45f61489d17a5762eb519f856a927a30e935d29a))
+* **deps-dev:** move to fast-check 5 ([b712d27](https://github.com/ulenarofmondarth/pdt/commit/b712d27593cbd046a3d3ac5b34de685557b87470)), references [#199](https://github.com/ulenarofmondarth/pdt/issues/199)
+* **deps:** require Node.js 26 for the resolver ([5395997](https://github.com/ulenarofmondarth/pdt/commit/53959978ff89a8dbebf3b2265d190fb6b69380f1))
+
 ## [@mondarth/fvtt-resolver-v0.11.8](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/fvtt-resolver-v0.11.7...@mondarth/fvtt-resolver-v0.11.8) (2026-12-19)
 
 ### Build System
