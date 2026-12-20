@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, test } from 'vitest';
 import { CORE, englishMessages, REQUIREMENTS, WORLD_SYSTEM } from '@mondarth/fvtt-resolver';
 import { explanationMessages } from '@lib/install/explanationMessages.js';
