@@ -15,7 +15,8 @@ export const RELEASE_RULES = [{ type: 'build', scope: 'deps', release: 'patch' }
 
 /**
  * The sections of the release notes: the preset's, with the build system shown, so that a release
- * cut for a dependency bump says what it was.
+ * cut for a dependency bump says what it was. A type is kept out of the notes by its `effect`
+ * (conventionalcommits 10; the `hidden` that 9 read is ignored now).
  */
 export const NOTE_TYPES = [
   { type: 'feat', section: 'Features' },
@@ -24,12 +25,12 @@ export const NOTE_TYPES = [
   { type: 'perf', section: 'Performance Improvements' },
   { type: 'revert', section: 'Reverts' },
   { type: 'build', section: 'Build System' },
-  { type: 'docs', section: 'Documentation', hidden: true },
-  { type: 'style', section: 'Styles', hidden: true },
-  { type: 'chore', section: 'Miscellaneous Chores', hidden: true },
-  { type: 'refactor', section: 'Code Refactoring', hidden: true },
-  { type: 'test', section: 'Tests', hidden: true },
-  { type: 'ci', section: 'Continuous Integration', hidden: true },
+  { type: 'docs', section: 'Documentation', effect: 'hidden' },
+  { type: 'style', section: 'Styles', effect: 'hidden' },
+  { type: 'chore', section: 'Miscellaneous Chores', effect: 'hidden' },
+  { type: 'refactor', section: 'Code Refactoring', effect: 'hidden' },
+  { type: 'test', section: 'Tests', effect: 'hidden' },
+  { type: 'ci', section: 'Continuous Integration', effect: 'hidden' },
 ];
 
 /**
