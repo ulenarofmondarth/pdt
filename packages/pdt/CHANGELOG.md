@@ -1,3 +1,13 @@
+## [@mondarth/pdt-v0.4.4](https://github.com/ulenarofmondarth/pdt/compare/%40mondarth%2Fpdt-v0.4.3...%40mondarth%2Fpdt-v0.4.4) (2026-12-20)
+
+### Build System
+
+* **deps-dev:** bump rimraf from 6.1.4 to 6.1.5 ([45f6148](https://github.com/ulenarofmondarth/pdt/commit/45f61489d17a5762eb519f856a927a30e935d29a))
+* **deps-dev:** bump vite from 8.4.1 to 8.4.4 in the vite group ([dd38077](https://github.com/ulenarofmondarth/pdt/commit/dd380771d9fca86b72ee3b427fbd2c7fea630b7e))
+* **deps-dev:** move to fast-check 5 ([b712d27](https://github.com/ulenarofmondarth/pdt/commit/b712d27593cbd046a3d3ac5b34de685557b87470)), references [#199](https://github.com/ulenarofmondarth/pdt/issues/199)
+* **deps:** bump figlet from 1.12.0 to 1.13.0 ([18b2efd](https://github.com/ulenarofmondarth/pdt/commit/18b2efd5a9f00aad84b56dfc2bff5452d190c87f))
+* **deps:** move to Node.js 26 ([762a53a](https://github.com/ulenarofmondarth/pdt/commit/762a53a59dccd00dbb22496e919f7ef173e3ebbe))
+
 ## [@mondarth/pdt-v0.4.3](https://github.com/ulenarofmondarth/pdt/compare/@mondarth/pdt-v0.4.2...@mondarth/pdt-v0.4.3) (2026-12-19)
 
 ### Build System
