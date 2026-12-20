@@ -71,7 +71,7 @@
     "classic-level": "^3.0.0",
     "dockerode": "^5.0.1",
     "fast-glob": "^3.3.3",
-    "figlet": "^1.12.0",
+    "figlet": "^1.13.0",
     "find-up": "^8.0.0",
     "winston": "^3.19.0",
     "yaml": "^2.9.1",
